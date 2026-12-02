@@ -976,6 +976,29 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .pms{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--mu);text-align:left}
 #home .pms span{flex:1;min-width:0}
 #home .pms b{color:var(--tx)}
+
+/* ---- Mes séances : liste (v163) ---- */
+#home .hsec{align-items:center}
+#home .hsec #hrc{margin:0 auto 0 8px}
+#home .hnew{flex:none;width:auto;margin:0;padding:6px 12px;border-radius:999px;border:1px solid #4a2c22;background:none;color:var(--g2);font:inherit;font-size:13px;font-weight:700;text-transform:none;letter-spacing:0}
+#home .rgl{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 12px 12px 17px;border-radius:16px;background:var(--card);border:1px solid var(--bd);box-shadow:inset 4px 0 0 var(--pc);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+#home .rgi{flex:1;min-width:0}
+#home .rgt{display:flex;align-items:center;gap:8px;min-width:0}
+#home .rgt b{flex:1;min-width:0;font-size:16px;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .rtag{flex:none;padding:3px 8px;border-radius:999px;background:#241815;color:var(--pc);font-size:11px;font-weight:700;text-transform:capitalize}
+#home .rtag.td{background:var(--g2);color:#fff;text-transform:none}
+#home .rtag.ok{background:#1d3a28;color:#5fd38d}
+#home .rgm{display:block;margin-top:2px;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .rgx{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}
+#home .ravs{display:flex;flex:none;padding-left:8px}
+#home .rav{width:26px;height:26px;margin-left:-8px;border-radius:50%;border:2px solid var(--card);background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
+#home .rav img{width:100%;height:100%;object-fit:cover}
+#home .rav svg{width:11px!important;height:15px!important;max-width:11px!important}
+#home .rav.more{background:#241815;color:var(--mu);font-size:10px;font-weight:700}
+#home .rgmu{flex:1;min-width:0;font-size:12px;color:#cdbab2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .rgo{flex:none;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:50%;background:var(--g2);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(240,96,44,.25)}
+#home .rgo svg{width:20px;height:20px;margin:0 0 0 2px!important}
+#home .rgempty{font-size:13px;margin:0 2px 8px;text-align:left}
 </style></head>
 <body><div id="splash" class="md"><div class="lg"><img class="sfg" src="splash-fig.png" alt=""><div class="stx" role="img" aria-label="Focus"><span class="lt" style="width:13.894%;animation-name:mdfx0;animation-delay:0.94s"><i><svg viewBox="60 -821 350 833"><path transform="scale(1,-1)" d="M60 0V810H410V689H239V485H388V360H239V0Z"/></svg></i></span><span class="lt" style="width:19.373%;margin-left:2.779%;animation-name:mdfx1;animation-delay:0.88s"><i><svg viewBox="49 -821 488 833"><path transform="scale(1,-1)" d="M292 -12Q201 -12 148.0 20.0Q95 52 72.0 112.0Q49 172 49 255V556Q49 640 72.0 699.0Q95 758 148.0 789.5Q201 821 292 821Q384 821 437.5 789.5Q491 758 514.0 699.0Q537 640 537 556V255Q537 172 514.0 112.0Q491 52 437.5 20.0Q384 -12 292 -12ZM292 115Q320 115 333.0 129.0Q346 143 350.0 165.0Q354 187 354 210V600Q354 624 350.0 645.5Q346 667 333.0 681.0Q320 695 292 695Q266 695 253.0 681.0Q240 667 236.0 645.5Q232 624 232 600V210Q232 187 235.5 165.0Q239 143 251.5 129.0Q264 115 292 115Z"/></svg></i></span><span class="lt" style="width:18.896%;margin-left:2.779%;animation-name:mdfx2;animation-delay:0.82s"><i><svg viewBox="49 -821 476 833"><path transform="scale(1,-1)" d="M292 -12Q200 -12 146.5 21.5Q93 55 71.0 115.5Q49 176 49 258V550Q49 634 71.0 694.5Q93 755 146.5 788.0Q200 821 292 821Q382 821 432.5 791.5Q483 762 504.0 709.0Q525 656 525 587V517H350V598Q350 622 347.5 644.0Q345 666 333.0 680.5Q321 695 292 695Q264 695 250.5 680.0Q237 665 233.5 642.5Q230 620 230 595V214Q230 187 234.5 164.5Q239 142 252.5 128.5Q266 115 292 115Q320 115 332.0 129.5Q344 144 347.0 167.0Q350 190 350 214V299H525V229Q525 160 504.5 105.5Q484 51 433.5 19.5Q383 -12 292 -12Z"/></svg></i></span><span class="lt" style="width:19.055%;margin-left:2.779%;animation-name:mdfx3;animation-delay:0.88s"><i><svg viewBox="54 -821 480 833"><path transform="scale(1,-1)" d="M294 -12Q201 -12 148.5 18.5Q96 49 75.0 107.5Q54 166 54 251V810H231V224Q231 199 235.0 174.0Q239 149 252.5 133.0Q266 117 294 117Q323 117 336.0 133.0Q349 149 352.5 174.0Q356 199 356 224V810H534V251Q534 166 512.5 107.5Q491 49 439.0 18.5Q387 -12 294 -12Z"/></svg></i></span><span class="lt" style="width:17.666%;margin-left:2.779%;animation-name:mdfx4;animation-delay:0.94s"><i><svg viewBox="42 -821 445 833"><path transform="scale(1,-1)" d="M275 -12Q199 -12 148.0 15.0Q97 42 71.0 98.5Q45 155 42 245L195 268Q196 216 204.5 184.0Q213 152 228.5 138.0Q244 124 266 124Q294 124 302.5 143.0Q311 162 311 183Q311 233 287.0 267.5Q263 302 222 337L152 398Q106 437 74.5 486.5Q43 536 43 609Q43 712 104.0 766.5Q165 821 270 821Q335 821 374.5 799.0Q414 777 434.5 741.5Q455 706 462.5 666.5Q470 627 471 591L317 572Q316 608 312.5 634.5Q309 661 298.0 675.5Q287 690 264 690Q239 690 227.5 669.0Q216 648 216 627Q216 582 237.5 553.5Q259 525 294 494L361 435Q414 390 450.5 333.0Q487 276 487 192Q487 135 461.0 88.5Q435 42 387.5 15.0Q340 -12 275 -12Z"/></svg></i></span></div></div></div>
 <div id="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone à la verticale</b></div>
@@ -989,7 +1012,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
   <p class="hsub" id="hdate"></p>
   <div id="hnext"></div>
   <div class="card hwk" id="hwk"></div>
-  <div class="hsec"><b>Mes séances</b><span id="hrc"></span></div>
+  <div class="hsec"><b>Mes séances</b><span id="hrc"></span><button class="hnew" id="hnew" type="button">+ Nouvelle</button></div>
   <div id="rts"></div>
   <div class="hacts"><button class="hact" id="start" type="button"><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span><b>Séance libre</b><em>improvisée</em></span></button><button class="hact" id="mex" type="button"><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span><b>Mes exercices</b><em id="mexn"></em></span></button></div>
   <div id="hlast"></div>
@@ -1080,7 +1103,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 162</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 163</p>
  </div></div>
 </main>
 <script>
@@ -1420,9 +1443,17 @@ function renderHome(){var R=data.routines||[],t=today();
  renderPlan();
  // routines
  $('#hrc').textContent=R.length?R.length+' séance'+(R.length>1?'s':''):'';
- $('#rts').innerHTML='<div class="hgrid">'+R.map(function(r){var ms=rtMus(r).slice(0,3);return '<div class="rgc"><div class="rgh" data-rte="'+r.id+'"><b><i class="rdot" style="background:'+rtCol(r)+'"></i>'+esc(r.n)+'</b><button class="pen" data-rte="'+r.id+'" aria-label="Modifier la séance">'+PEN+'</button></div>'
-   +'<span class="meta">'+r.ex.length+' exo'+(r.ex.length>1?'s':'')+' · ~'+rtDur(r)+' min</span><span class="meta">'+agoTxt(rtLast(r))+'</span><div class="chips">'+ms.map(function(g){return '<i>'+gl(g)+'</i>'}).join('')+'</div>'
-   +'<button class="go" data-sr="'+r.id+'">'+ICP+' Démarrer</button></div>'}).join('')+'<button class="rgc rnew" data-rnew="1"><b>+</b><span class="meta">Nouvelle séance</span></button></div>';
+ var wp=weekPlan(t);
+ $('#rts').innerHTML=R.length?R.map(function(r){var id=String(r.id),c=rtCol(r),ns=0,tag='';r.ex.forEach(function(o){ns+=o.g==='cardio'?0:(o.n||3)});
+   var isR=function(o){return o.t&&String(o.t.id)===id},td=wp.filter(function(o){return o.d===t&&isR(o)&&o.st==='today'})[0],dn=null,nx=null;
+   wp.forEach(function(o){if(o.done.some(function(x){return x.t&&String(x.t.id)===id}))dn=o;if(!nx&&o.d>t&&isR(o)&&o.st==='plan')nx=o});
+   if(td)tag='<span class="rtag td">Aujourd’hui</span>';else if(dn)tag='<span class="rtag ok">✓ '+(dn.d===t?'Aujourd’hui':jourN(dn.d))+'</span>';else if(nx)tag='<span class="rtag">'+jourN(nx.d)+'</span>';
+   var av=r.ex.slice(0,4).map(function(o){return '<span class="rav">'+thumb(o.x,o.g)+'</span>'}).join('')+(r.ex.length>4?'<span class="rav more">+'+(r.ex.length-4)+'</span>':'');
+   return '<div class="rgl" style="--pc:'+c+'" data-rte="'+r.id+'" role="button" aria-label="Modifier '+esc(r.n)+'"><div class="rgi"><div class="rgt"><b>'+esc(r.n)+'</b>'+tag+'</div>'
+    +'<span class="rgm">'+r.ex.length+' exo'+(r.ex.length>1?'s':'')+' · '+ns+' séries · ~'+rtDur(r)+' min'+(dn?'':' · '+agoTxt(rtLast(r)))+'</span>'
+    +'<div class="rgx"><span class="ravs">'+av+'</span><span class="rgmu">'+rtMus(r).slice(0,3).map(gl).join(' · ')+'</span></div></div>'
+    +'<button type="button" class="rgo" data-sr="'+r.id+'" aria-label="Démarrer '+esc(r.n)+'">'+ICP+'</button></div>'}).join('')
+  :'<p class="mu rgempty">Aucune séance pour l’instant : crée-en une avec « + Nouvelle ».</p>';
  // dernière séance
  var g={};data.entries.forEach(function(e){var k=String(e.wk||('d'+e.d)),o=g[k]=g[k]||{k:k,d:e.d,n:e.wn||'Séance',du:+e.du||0,sr:0,ton:0,ex:{}};if(e.d>o.d)o.d=e.d;if(e.t==='w'||e.g==='cardio')return;var n=e.s||1;o.sr+=n;o.ton+=n*(+e.r||0)*(+e.w||0);var lx=String(e.x).toLowerCase();o.ex[lx]=Math.max(o.ex[lx]||0,+e.w||0)});
  var last=null;Object.keys(g).forEach(function(k){var o=g[k];if(!last||o.d>last.d||(o.d===last.d&&(+k||0)>(+last.k||0)))last=o});
@@ -1594,6 +1625,7 @@ $('#ordb').onclick=function(){if(!cur)return;renderOrd();$('#ord').classList.rem
 function closeOrd(){$('#ord').classList.add('hide');renderLive()}
 $('#ordc').onclick=closeOrd;$('#ordk').onclick=closeOrd;
 $('#ord').onclick=function(e){if(e.target===this){closeOrd();return}var b=e.target.closest('[data-ou],[data-od]');if(!b||!cur)return;var i=+(b.getAttribute('data-ou')||b.getAttribute('data-od')),j=b.getAttribute('data-ou')!==null?i-1:i+1;if(j<0||j>=cur.ex.length)return;var t=cur.ex[i];cur.ex[i]=cur.ex[j];cur.ex[j]=t;if(cur.fi===i)cur.fi=j;else if(cur.fi===j)cur.fi=i;saveCur();renderOrd()};
+$('#hnew').onclick=function(){openRteNew()};
 $('#rts').onclick=function(e){var s=e.target.closest('[data-sr]');if(s){startW((data.routines||[]).filter(function(t){return String(t.id)===s.getAttribute('data-sr')})[0]);return}if(e.target.closest('[data-rnew]')){openRteNew();return}var q=e.target.closest('[data-rte]');if(q)openRte(q.getAttribute('data-rte'))};
 $('#exs').oninput=function(e){var t=e.target;if(t.getAttribute('data-cm')!==null){cur.ex[t.getAttribute('data-cm')].min=t.value;saveCur();return}var i=t.getAttribute('data-i');if(i===null)return;cur.ex[i].sets[t.getAttribute('data-j')][t.getAttribute('data-f')]=t.value;saveCur()};
 
