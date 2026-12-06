@@ -1097,6 +1097,21 @@ main{padding-left:8px;padding-right:8px}
 #plt .pbars>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #plt .pbars button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:50px;margin:0;padding:6px 2px;border-radius:12px;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;white-space:nowrap}
 #plt .pbars button em{display:block;font-size:12px;line-height:1.2}
+
+/* ---- v178 : liste des muscles sous les silhouettes ---- */
+#lmus{padding:12px 12px 6px}
+#lmus .lmh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 4px}
+#lmus .lmh b{font-family:Oswald,"Avenir Next Condensed",sans-serif;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+#lmus .lmh span{font-size:12.5px;color:var(--mu);text-align:right}
+#lmus .lmg{margin:12px 2px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+#lmus .lmr{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:6px 2px;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;color:var(--tx);font:inherit;text-align:left;text-transform:none;letter-spacing:0;-webkit-tap-highlight-color:transparent}
+#lmus .lmg+.lmr{border-top:0}
+#lmus .lmr:active{background:rgba(255,255,255,.04)}
+#lmus .lmf{width:46px;height:46px;flex:none;margin:0!important;border-radius:12px;background:#000;border:1px solid var(--bd);overflow:hidden}
+#lmus .lmn{flex:1;min-width:0;font-size:15px}
+#lmus .lmc{flex:none;font-size:14px;color:var(--mu);white-space:nowrap}
+#lmus .lmc b{font-size:16px;font-weight:700;color:var(--g2)}
+#lmus .lmc.z{color:#5c4a44}
 </style></head>
 <body><div id="splash" class="md"><div class="lg"><img class="sfg" src="splash-fig.png" alt=""><div class="stx" role="img" aria-label="Focus"><span class="lt" style="width:13.894%;animation-name:mdfx0;animation-delay:0.94s"><i><svg viewBox="60 -821 350 833"><path transform="scale(1,-1)" d="M60 0V810H410V689H239V485H388V360H239V0Z"/></svg></i></span><span class="lt" style="width:19.373%;margin-left:2.779%;animation-name:mdfx1;animation-delay:0.88s"><i><svg viewBox="49 -821 488 833"><path transform="scale(1,-1)" d="M292 -12Q201 -12 148.0 20.0Q95 52 72.0 112.0Q49 172 49 255V556Q49 640 72.0 699.0Q95 758 148.0 789.5Q201 821 292 821Q384 821 437.5 789.5Q491 758 514.0 699.0Q537 640 537 556V255Q537 172 514.0 112.0Q491 52 437.5 20.0Q384 -12 292 -12ZM292 115Q320 115 333.0 129.0Q346 143 350.0 165.0Q354 187 354 210V600Q354 624 350.0 645.5Q346 667 333.0 681.0Q320 695 292 695Q266 695 253.0 681.0Q240 667 236.0 645.5Q232 624 232 600V210Q232 187 235.5 165.0Q239 143 251.5 129.0Q264 115 292 115Z"/></svg></i></span><span class="lt" style="width:18.896%;margin-left:2.779%;animation-name:mdfx2;animation-delay:0.82s"><i><svg viewBox="49 -821 476 833"><path transform="scale(1,-1)" d="M292 -12Q200 -12 146.5 21.5Q93 55 71.0 115.5Q49 176 49 258V550Q49 634 71.0 694.5Q93 755 146.5 788.0Q200 821 292 821Q382 821 432.5 791.5Q483 762 504.0 709.0Q525 656 525 587V517H350V598Q350 622 347.5 644.0Q345 666 333.0 680.5Q321 695 292 695Q264 695 250.5 680.0Q237 665 233.5 642.5Q230 620 230 595V214Q230 187 234.5 164.5Q239 142 252.5 128.5Q266 115 292 115Q320 115 332.0 129.5Q344 144 347.0 167.0Q350 190 350 214V299H525V229Q525 160 504.5 105.5Q484 51 433.5 19.5Q383 -12 292 -12Z"/></svg></i></span><span class="lt" style="width:19.055%;margin-left:2.779%;animation-name:mdfx3;animation-delay:0.88s"><i><svg viewBox="54 -821 480 833"><path transform="scale(1,-1)" d="M294 -12Q201 -12 148.5 18.5Q96 49 75.0 107.5Q54 166 54 251V810H231V224Q231 199 235.0 174.0Q239 149 252.5 133.0Q266 117 294 117Q323 117 336.0 133.0Q349 149 352.5 174.0Q356 199 356 224V810H534V251Q534 166 512.5 107.5Q491 49 439.0 18.5Q387 -12 294 -12Z"/></svg></i></span><span class="lt" style="width:17.666%;margin-left:2.779%;animation-name:mdfx4;animation-delay:0.94s"><i><svg viewBox="42 -821 445 833"><path transform="scale(1,-1)" d="M275 -12Q199 -12 148.0 15.0Q97 42 71.0 98.5Q45 155 42 245L195 268Q196 216 204.5 184.0Q213 152 228.5 138.0Q244 124 266 124Q294 124 302.5 143.0Q311 162 311 183Q311 233 287.0 267.5Q263 302 222 337L152 398Q106 437 74.5 486.5Q43 536 43 609Q43 712 104.0 766.5Q165 821 270 821Q335 821 374.5 799.0Q414 777 434.5 741.5Q455 706 462.5 666.5Q470 627 471 591L317 572Q316 608 312.5 634.5Q309 661 298.0 675.5Q287 690 264 690Q239 690 227.5 669.0Q216 648 216 627Q216 582 237.5 553.5Q259 525 294 494L361 435Q414 390 450.5 333.0Q487 276 487 192Q487 135 461.0 88.5Q435 42 387.5 15.0Q340 -12 275 -12Z"/></svg></i></span></div></div></div>
 <div id="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone à la verticale</b></div>
@@ -1146,6 +1161,7 @@ main{padding-left:8px;padding-right:8px}
     <div class="bodies" id="bodies"></div>
   <p class="lbl" id="lbl2">Touche un muscle pour voir tes exercices</p>
  </div>
+ <div class="card" id="lmus"></div>
  <div class="pnav"><button data-pv="stx" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></button><button data-pv="calc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span></button><button data-pv="histc" aria-expanded="false" class="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Historique</span></button></div>
  <div class="card pvh" id="stx"><div class="sxh"><b>Statistiques</b><span class="mu" id="sxp"></span></div><p class="mu" id="sxt" style="font-size:13px;margin:2px 0 8px"></p><div id="sxl"></div></div>
  <div class="card pvh" id="calc">
@@ -1201,7 +1217,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 177</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 178</p>
  </div></div>
 </main>
 <script>
@@ -1346,7 +1362,35 @@ function renderBody(){renderStats();
  data.entries.forEach(function(e){if(e.d>=from&&e.t!=='w'){gwOf(e).forEach(function(q){var g=q[0];t[g]=(t[g]||0)+e.s*q[1];mx=Math.max(mx,t[g])})}});
  $('#bodies').innerHTML='<div><svg class="bz" viewBox="52 33 392 918">'+BF+'</svg></div><div><svg class="bz" viewBox="625.5 33 392 918">'+BB+'</svg></div>';
  document.querySelectorAll('#bodies .m').forEach(function(el){var g=el.getAttribute('data-g');if(t[g]){el.classList.add('t');el.style.setProperty('--o',0.35+0.65*t[g]/mx)}if(g===grp)el.classList.add('sel')});
+ renderLm(t);
 }
+/* ---- Liste des muscles sous les silhouettes : mini-silhouette zoomée + séries sur la période ---- */
+var LMV={};
+function lmSide(g){var bk=(typeof BACKG!=='undefined'&&BACKG)||['trap','dorsaux','lomb','fessiers','ischios','delt_p','triceps','mollets'];return bk.indexOf(g)>=0?'B':'F'}
+function lmSprite(){if(document.getElementById('lmsp'))return;
+ var mk=function(src,sd){return src.replace(/<defs>[\s\S]*?<\/defs>/,'').replace(/<rect[^>]*\/>/,'').replace(/class="m" data-g="([a-z_]+)"/g,function(a,g){return 'id="lm'+sd+'-'+g+'"'})};
+ var d=document.createElement('div');
+ d.innerHTML='<svg id="lmsp" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><mask id="lmk" maskUnits="userSpaceOnUse" x="0" y="0" width="1051" height="1024"><image href="body-v5.png" x="0" y="0" width="1051" height="1024"/></mask>'
+  +'<g id="lmpF" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".8">'+mk(BF,'F')+'</g><g id="lmpB" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".8">'+mk(BB,'B')+'</g>'
+  +'<rect id="lmo" x="0" y="0" width="1051" height="1024" mask="url(#lmk)" style="fill:var(--tx)"/></defs></svg>';
+ document.body.appendChild(d.firstChild)}
+// cadre : un seul côté pour les muscles pairs (bras, épaules, jambes), les deux moitiés pour les muscles du centre
+function lmVB(g){if(LMV[g])return LMV[g];var p=document.getElementById('lm'+lmSide(g)+'-'+g),d=(p&&p.getAttribute('d'))||'',mid=lmSide(g)==='B'?821.5:248;
+ var bx=function(t){var n=t.match(/-?\d+(?:\.\d+)?/g)||[],o={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};for(var i=0;i+1<n.length;i+=2){var x=+n[i],y=+n[i+1];if(x<o.x0)o.x0=x;if(x>o.x1)o.x1=x;if(y<o.y0)o.y0=y;if(y>o.y1)o.y1=y}return o};
+ var sub=d.split(/(?=M)/).filter(function(t){return /\d/.test(t)}).map(bx),lf=sub.filter(function(o){return o.x1<=mid+1}),rt=sub.filter(function(o){return o.x0>=mid-1});
+ var one=lf.length&&rt.length&&lf.length+rt.length===sub.length&&Math.max.apply(null,lf.map(function(o){return o.x1}))<mid-12,use=one?lf:sub,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ use.forEach(function(o){x0=Math.min(x0,o.x0);y0=Math.min(y0,o.y0);x1=Math.max(x1,o.x1);y1=Math.max(y1,o.y1)});
+ if(!(x1>x0))return lmSide(g)==='B'?'625.5 33 392 918':'52 33 392 918';
+ var cx=(x0+x1)/2,cy=(y0+y1)/2,sz=Math.max(x1-x0,y1-y0)*1.45+30;return LMV[g]=(cx-sz/2).toFixed(1)+' '+(cy-sz/2).toFixed(1)+' '+sz.toFixed(1)+' '+sz.toFixed(1)}
+function renderLm(t){var el=$('#lmus');if(!el)return;try{lmSprite()}catch(x){}
+ var h='<div class="lmh"><b>Séries par muscle</b><span>'+esc(perLabel())+'</span></div>';
+ GRP.forEach(function(gr){var L=gr[1].filter(function(x){return document.getElementById('lm'+lmSide(x[0])+'-'+x[0])});if(!L.length)return;
+  h+='<div class="lmg">'+esc(gr[0])+'</div>'+L.map(function(x){var g=x[0],sd=lmSide(g),v=Math.round((t[g]||0)*10)/10;
+   return '<button type="button" class="lmr" data-lg="'+g+'"><svg class="lmf" viewBox="'+lmVB(g)+'" aria-hidden="true"><use href="#lmp'+sd+'"/><use href="#lm'+sd+'-'+g+'" fill="#f0602c" stroke="none"/><use href="#lmo"/></svg>'
+    +'<span class="lmn">'+esc(x[1])+'</span><span class="lmc'+(v?'':' z')+'">'+(v?'<b>'+fq(v)+'</b> série'+(v>=2?'s':''):'0 série')+'</span></button>'}).join('')});
+ el.innerHTML=h}
+$('#lmus').onclick=function(e){var b=e.target.closest('[data-lg]');if(!b)return;if(zSvg||!$('#mus').classList.contains('hide'))return;var g=b.getAttribute('data-lg');
+ grp=g;document.querySelectorAll('.bz .m').forEach(function(el){el.classList.toggle('sel',el.getAttribute('data-g')===g)});openMus(g)};
 function renderId(){var nm='Gaëtan';try{nm=localStorage.getItem('muscu_name')||nm}catch(e){}$('#pnm').textContent=nm;var k={};data.entries.forEach(function(e){k[String(e.wk||('d'+e.d))]=1});$('#pnb').textContent=Object.keys(k).length}
 $('#pnm').onclick=function(){var v=prompt('Ton prénom ou nom :',$('#pnm').textContent);if(v&&v.trim()){try{localStorage.setItem('muscu_name',v.trim())}catch(e){}renderId()}};
 var RX_LAT=/elevations? lat|lateral raise|rowing menton|upright row|tirage menton/,RX_REAR=/oiseau|reverse fly|rear delt|ecarte (inverse|arriere)|deltoides? (posterieur|arriere)|face.?pull|vers (le )?visage/,RX_OHP=/developpe (militaire|epaules?|nuque|debout|assis)|overhead press|shoulder press|military|arnold|press (a la )?(nuque|epaules?)/,RX_PULL=/tirage|rowing|\brow\b|traction|pull.?up|chin.?up|pulldown|lat pull|shrug/;
