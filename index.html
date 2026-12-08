@@ -1312,7 +1312,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 191</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 192</p>
  </div></div>
 </main>
 <script>
@@ -2279,11 +2279,11 @@ function renderMus(){var g=mg,es=mEntries(g),from=mFrom(),t=today(),nm=gl(g),ZZ=
  var sess={};es.forEach(function(e){var k=String(e.wk||('d'+e.d)),o=sess[k]=sess[k]||{d:e.d,n:e.wn||'Séance',v:0,end:0,st:0};o.v+=wOf(e,g);
   var wk=+e.wk,st=(wk>1e12)?wk:new Date(e.d+'T12:00').getTime(),en=e.at||((wk>1e12)?wk+(+e.du||0)*1000:st);o.st=o.st||st;o.end=Math.max(o.end,en);if(e.at||wk>1e12)o.real=1});
  var last=null;Object.keys(sess).forEach(function(k){var o=sess[k];if(!last||o.end>last.end)last=o});
- if(last){var now=Date.now(),need=last.v<6?24:last.v<=14?48:72,left=last.end+need*36e5-now,ago=now-last.end,rec=left<=0;
+ if(last){var now=Date.now(),low=LOWG.indexOf(g)>=0,need=(last.v<6?24:last.v<=14?48:72)+(low?24:0),left=last.end+need*36e5-now,ago=now-last.end,rec=left<=0;
   var hh=function(ms){var h=Math.round(ms/36e5);return h<1?'moins d’1 h':h<24?h+' h':Math.floor(h/24)+' j'+(h%24?' '+h%24+' h':'')};
   var dd=Math.round((new Date(today()+'T12:00')-new Date(new Date(last.end).toLocaleDateString('sv-SE')+'T12:00'))/864e5);
   var when=(dd===0?'aujourd’hui':dd===1?'hier':'il y a '+dd+' jours')+(last.real?' à '+new Date(last.end).getHours()+' h':'');
-  h+='<div class="mcard mrec"><div><span>Dernière séance</span><b>'+when+' · '+esc(last.n)+'</b><span class="mrv">'+fq(Math.round(last.v*10)/10)+' série'+(last.v>1?'s':'')+' comptée'+(last.v>1?'s':'')+' → '+need+' h de récupération</span></div>'
+  h+='<div class="mcard mrec"><div><span>Dernière séance</span><b>'+when+' · '+esc(last.n)+'</b><span class="mrv">'+fq(Math.round(last.v*10)/10)+' série'+(last.v>1?'s':'')+' comptée'+(last.v>1?'s':'')+' → '+need+' h de récupération'+(low?' (bas du corps)':'')+'</span></div>'
    +'<div class="mrp"><span class="mpill '+(rec?'ok':'wait')+'">'+(rec?'Récupéré':'En récupération')+'</span><small>'+(rec?'depuis '+hh(-left):'prêt dans '+hh(left))+'</small></div></div>'}
  // records (toutes périodes)
  var R={};es.forEach(function(e){var k=String(e.x).toLowerCase(),o=R[k]=R[k]||{x:e.x,w:0,d:'',rm:0,n:0};o.n+=e.s||1;var w=+e.w||0;if(w>o.w||(w===o.w&&e.d<o.d)){o.w=w;o.d=e.d}o.rm=Math.max(o.rm,e1rm(w,+e.r||0))});
