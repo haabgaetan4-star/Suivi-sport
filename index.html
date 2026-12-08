@@ -1227,10 +1227,20 @@ main{padding-left:8px;padding-right:8px}
 #splash .lg{margin-top:0}
 
 /* ---- v196 : ouverture — le logo se transforme en silhouettes (morphSil) ---- */
-#splash.md.out.mo2{background-color:transparent!important;opacity:1!important;visibility:visible!important;pointer-events:none;transition:background-color .55s ease .6s!important}
+#splash.md.out.mo2{background-color:transparent!important;opacity:1!important;visibility:visible!important;pointer-events:none;transition:background-color .6s cubic-bezier(.4,0,.2,1) .78s!important}
 #splash.md.out.mo2 .lg{animation:none!important}
+
+/* ---- v197 : intro en motion design — mise au point, reflet balayé ---- */
+#splash .lg .shn{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,236,226,.0) 42%,rgba(255,240,232,.85) 50%,rgba(255,236,226,0) 58%,rgba(255,255,255,0) 62%) 120% 0/240% 100% no-repeat;-webkit-mask:url(splash-fig.png) center/100% 100% no-repeat;mask:url(splash-fig.png) center/100% 100% no-repeat}
+@media (prefers-reduced-motion:no-preference){
+ #splash.md .lg .sfg{animation:sfin .9s cubic-bezier(.16,1,.3,1) .05s both!important}
+ #splash .lg .shn{animation:shn 1.2s cubic-bezier(.45,0,.25,1) .8s both}
+}
+@keyframes sfin{0%{opacity:0;transform:translateY(14px) scale(.9);filter:blur(10px) brightness(.6)}60%{opacity:1;filter:blur(0) brightness(1.15)}100%{opacity:1;transform:none;filter:blur(0) brightness(1)}}
+@keyframes shn{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+#splash.md.out .lg .shn{display:none}
 </style></head>
-<body><div id="splash" class="md"><div class="lg"><img class="sfg" src="splash-fig.png" alt=""></div></div>
+<body><div id="splash" class="md"><div class="lg"><img class="sfg" src="splash-fig.png" alt=""><i class="shn"></i></div></div>
 <div id="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone à la verticale</b></div>
 <div id="glow"><i></i><i></i></div>
 <main>
@@ -1335,7 +1345,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 196</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 197</p>
  </div></div>
 </main>
 <script>
@@ -2426,52 +2436,72 @@ $('#bko').onclick=function(){if(!bkd)return;data=bkd.data;ldd=true;if(!data.rout
 setInterval(tickFn,500);
 if(!cur){tab=2;show(2)}
 render();load();setTimeout(goCur,60);
-// Sortie vers le Profil : le logo se dédouble, chaque moitié file vers une silhouette (face / dos) en s'étirant
-// et en blanchissant ; la silhouette suit la même trajectoire à l'envers (partie comprimée dans le logo, elle se
-// déplie à sa place), puis les muscles se remplissent du haut vers le bas et l'appli se pose autour.
+// Sortie vers le Profil (motion design) :
+//  1. anticipation : le logo se tasse puis bondit (squash & stretch) ; onde de choc et éclair orange ;
+//  2. le logo se dédouble : chaque moitié décrit un arc (légère rotation) vers une silhouette en s'étirant et en
+//     blanchissant ; la silhouette suit exactement la même trajectoire à l'envers (comprimée dans le logo, elle se déplie) ;
+//  3. atterrissage avec un léger rebond ; un faisceau balaie les corps du haut vers le bas et allume les muscles ;
+//  4. l'interface se pose en cascade autour.
 function morphSil(e,M,fg){
  var bd=document.querySelector('#bodies'),svgs=[].slice.call(document.querySelectorAll('#bodies svg'));if(svgs.length<2)throw 0;
- var fr=fg.getBoundingClientRect(),fcx=fr.left+fr.width/2,fcy=fr.top+fr.height/2,an=[],A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a};
+ var fr=fg.getBoundingClientRect(),fcx=fr.left+fr.width/2,fcy=fr.top+fr.height/2,an=[],A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a},
+  mk=function(css,par){var d=document.createElement('div');d.style.cssText=css;(par||ov).appendChild(d);return d};
  var R=svgs.map(function(v){var b=v.getBoundingClientRect(),vb=v.viewBox.baseVal,sc=Math.min(b.width/vb.width,b.height/vb.height),w=vb.width*sc,h=vb.height*sc;return {b:b,w:w,h:h,l:b.left+(b.width-w)/2,t:b.top+(b.height-h)/2}});
- var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');ov.style.cssText='position:fixed;inset:0;z-index:10001;pointer-events:none';document.body.appendChild(ov);
- var P=180,F=950,EZ='cubic-bezier(.62,0,.22,1)';
- bd.style.opacity='0';A(fg,[{opacity:1},{opacity:0}],{duration:1,delay:P,fill:'forwards'});
+ var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');ov.style.cssText='position:fixed;inset:0;z-index:10001;pointer-events:none;overflow:hidden';document.body.appendChild(ov);
+ var T1=230,T2=360,F=920,EZ='cubic-bezier(.65,0,.22,1)',N=14,LAND=T2+F;
+ bd.style.transition='none';bd.style.opacity='0';
+ // 1) anticipation : tassement puis détente (sur le vrai logo)
+ A(fg,[{transform:'translateY(0) scale(1,1)',filter:'brightness(1)'},{offset:T1/T2,transform:'translateY(5px) scale(1.05,.93)',filter:'brightness(1.12)',easing:'cubic-bezier(.3,0,.2,1)'},{transform:'translateY(-7px) scale(.96,1.09)',filter:'brightness(1.55)'}],{duration:T2,easing:'ease-in-out',fill:'forwards'});
+ A(fg,[{opacity:1},{opacity:0}],{duration:1,delay:T2,fill:'forwards'});
+ //    onde de choc + éclair au moment de la détente
+ var ring=mk('position:absolute;left:'+(fcx-70)+'px;top:'+(fcy-70)+'px;width:140px;height:140px;border-radius:50%;border:2px solid rgba(255,150,100,.95);box-shadow:0 0 22px 4px rgba(240,96,44,.55),inset 0 0 18px rgba(240,96,44,.45);opacity:0');
+ A(ring,[{transform:'scale(.35)',opacity:0},{offset:.12,opacity:.95},{transform:'scale(3.4)',opacity:0}],{duration:820,delay:T2-60,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
+ var ring2=mk('position:absolute;left:'+(fcx-70)+'px;top:'+(fcy-70)+'px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.6);opacity:0');
+ A(ring2,[{transform:'scale(.3)',opacity:0},{offset:.15,opacity:.7},{transform:'scale(2.4)',opacity:0}],{duration:700,delay:T2+40,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
+ var fl=mk('position:absolute;left:'+(fcx-200)+'px;top:'+(fcy-200)+'px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,120,.55) 0%,rgba(240,96,44,.28) 32%,rgba(240,96,44,0) 68%);opacity:0');
+ A(fl,[{transform:'scale(.5)',opacity:0},{offset:.25,transform:'scale(1)',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:760,delay:T2-80,easing:'ease-out',fill:'both'});
  R.forEach(function(r,k){
-  // correspondance : boîte du logo  <->  « cœur » de la silhouette (tronc + bras levés)
-  var cx=r.l+r.w/2,cy=r.t+r.h*.42,dx=cx-fcx,dy=cy-fcy,sx=r.w*1.3/fr.width,sy=r.h*.74/fr.height;
-  // le logo (deux copies superposées) : petite impulsion, puis chaque copie file vers sa silhouette en s'étirant et en blanchissant
+  var sg=k?1:-1,cx=r.l+r.w/2,cy=r.t+r.h*.42,dx=cx-fcx,dy=cy-fcy,sx=r.w*1.3/fr.width,sy=r.h*.74/fr.height,
+   // trajectoire en arc (Bézier quadratique) : on monte d'abord, puis on redescend se poser
+   px=dx*.5,py=Math.min(dy,0)-48,pt=function(u){var m=1-u;return [2*m*u*px+u*u*dx,2*m*u*py+u*u*dy]},
+   rot=function(u){return sg*7*Math.sin(Math.PI*u)},sc=function(u,a,b){return a+(b-a)*u},
+   KL=[],KS=[];
+  for(var i=0;i<=N;i++){var u=i/N,q=pt(u),r0=rot(u),lx=sc(u,.96,sx),ly=sc(u,1.09,sy);
+   KL.push({offset:u,transform:'translate('+q[0]+'px,'+(q[1]-7*(1-u))+'px) rotate('+r0+'deg) scale('+lx+','+ly+')',opacity:u<.32?1:u<.72?1-(u-.32)/.4*.85:.15*(1-(u-.72)/.28),filter:'brightness('+(1.55+2*u)+') saturate('+(1-u)+') blur('+(u*4).toFixed(2)+'px)'});
+   KS.push({offset:u,transform:'translate('+(q[0]-dx)+'px,'+(q[1]-7*(1-u)-dy)+'px) rotate('+r0+'deg) scale('+(lx/sx)+','+(ly/sy)+')',opacity:u<.22?0:u<.6?(u-.22)/.38:1,filter:'brightness('+(1+1.8*(1-u))+') blur('+((1-u)*2.5).toFixed(2)+'px)'})}
+  // 2) le logo (copie) part en arc vers la silhouette
   var im=fg.cloneNode();im.removeAttribute('class');im.alt='';
-  im.style.cssText='position:fixed;left:'+fr.left+'px;top:'+fr.top+'px;width:'+fr.width+'px;height:'+fr.height+'px;margin:0;transform-origin:50% 50%;will-change:transform,opacity,filter;visibility:visible';ov.appendChild(im);
-  A(im,[{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(1.05)',filter:'brightness(1.4)'}],{duration:P,easing:'ease-out'});
-  A(im,[{transform:'translate(0px,0px) scale(1.05,1.05)',filter:'brightness(1.4) saturate(1) blur(0px)',opacity:1},
-        {offset:.35,opacity:1},
-        {offset:.7,filter:'brightness(2.6) saturate(.2) blur(2px)',opacity:.25},
-        {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',filter:'brightness(3) saturate(0) blur(4px)',opacity:0}],
-   {duration:F,delay:P,easing:EZ,fill:'forwards'});
-  // la silhouette suit exactement la même trajectoire, à l'envers : elle part comprimée dans le logo et se déplie à sa place
+  im.style.cssText='position:fixed;left:'+fr.left+'px;top:'+fr.top+'px;width:'+fr.width+'px;height:'+fr.height+'px;margin:0;transform-origin:50% 50%;will-change:transform,opacity,filter;visibility:visible;opacity:0';ov.appendChild(im);
+  A(im,KL,{duration:F,delay:T2,easing:EZ,fill:'both'});
+  //    la silhouette suit la même trajectoire à l'envers, dans une enveloppe qui gère l'atterrissage
+  var wr=mk('position:fixed;left:'+r.b.left+'px;top:'+r.b.top+'px;width:'+r.b.width+'px;height:'+r.b.height+'px;transform-origin:50% 88%');
   var c=svgs[k].cloneNode(true);c.classList.remove('zm','zo','zh');
   c.querySelectorAll('mask[id]').forEach(function(m){var o=m.id,nw=o+'_mo';m.id=nw;c.querySelectorAll('[mask]').forEach(function(x){if(x.getAttribute('mask')==='url(#'+o+')')x.setAttribute('mask','url(#'+nw+')')})});
-  c.style.cssText='position:fixed;left:'+r.b.left+'px;top:'+r.b.top+'px;width:'+r.b.width+'px;height:'+r.b.height+'px;margin:0;transform-origin:'+(cx-r.b.left)+'px '+(cy-r.b.top)+'px;will-change:transform,opacity,filter';ov.appendChild(c);
-  A(c,[{transform:'translate('+(-dx)+'px,'+(-dy)+'px) scale('+(1.05/sx)+','+(1.05/sy)+')',filter:'brightness(2.6) blur(2px)',opacity:0},
-       {offset:.25,opacity:0},
-       {offset:.62,filter:'brightness(1.8) blur(.5px)',opacity:1},
-       {transform:'translate(0px,0px) scale(1,1)',filter:'brightness(1) blur(0px)',opacity:1}],
-   {duration:F,delay:P,easing:EZ,fill:'both'});
-  // puis les muscles se remplissent, du haut vers le bas
-  [].slice.call(c.querySelectorAll('.m')).forEach(function(p){var bb;try{bb=p.getBBox()}catch(x){bb={y:0,height:0}}var vb=c.viewBox.baseVal,yn=Math.max(0,Math.min(1,(bb.y+bb.height/2-vb.y)/vb.height));
-   A(p,[{opacity:0},{opacity:1}],{duration:380,delay:P+F-260+yn*460,easing:'ease-out',fill:'both'})})});
- // le fond noir s'efface et l'appli se pose autour
- M.style.transition='none';M.style.opacity='0';M.style.transform='translateY(12px)';M.getBoundingClientRect();
+  c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;margin:0;transform-origin:'+(cx-r.b.left)+'px '+(cy-r.b.top)+'px;will-change:transform,opacity,filter';wr.appendChild(c);
+  A(c,KS,{duration:F,delay:T2,easing:EZ,fill:'both'});
+  // 3) atterrissage : léger écrasement puis rebond (follow-through)
+  A(wr,[{transform:'scale(1,1)'},{offset:.28,transform:'scale(1.035,.965)'},{offset:.6,transform:'scale(.99,1.015)'},{transform:'scale(1,1)'}],{duration:460,delay:LAND-90,easing:'ease-out',fill:'both'});
+  //    les muscles s'allument au passage du faisceau, avec un éclat blanc qui retombe sur leur couleur
+  [].slice.call(c.querySelectorAll('.m')).forEach(function(p){var bb;try{bb=p.getBBox()}catch(x){bb={y:0,height:0}}var vb=c.viewBox.baseVal,yn=Math.max(0,Math.min(1,(bb.y+bb.height*.35-vb.y)/vb.height)),f0=getComputedStyle(p).fill;
+   var kf=[{opacity:0},{offset:.35,opacity:1},{opacity:1}];if(f0&&f0!=='none'&&!/rgba?\(0, 0, 0, 0\)|transparent/.test(f0)){kf[0].fill='#ffe3d6';kf[1].fill='#ffb48a';kf[2].fill=f0}
+   A(p,kf,{duration:520,delay:LAND+40+yn*640,easing:'ease-out',fill:'both'})})});
+ //    faisceau de scan sur les deux corps
+ var x0=Math.min(R[0].l,R[1].l)-14,x1=Math.max(R[0].l+R[0].w,R[1].l+R[1].w)+14,y0=Math.min(R[0].t,R[1].t),y1=Math.max(R[0].t+R[0].h,R[1].t+R[1].h);
+ var sc1=mk('position:absolute;left:'+x0+'px;top:'+y0+'px;width:'+(x1-x0)+'px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(240,96,44,0),rgba(255,214,190,.95) 20%,#fff 50%,rgba(255,214,190,.95) 80%,rgba(240,96,44,0));box-shadow:0 0 14px 3px rgba(240,96,44,.55);opacity:0');
+ var sc2=mk('position:absolute;left:'+x0+'px;top:'+(y0-60)+'px;width:'+(x1-x0)+'px;height:60px;background:linear-gradient(180deg,rgba(240,96,44,0),rgba(240,96,44,.16));opacity:0;-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)');
+ [sc1,sc2].forEach(function(el){A(el,[{transform:'translateY(0px)',opacity:0},{offset:.08,opacity:1},{offset:.9,opacity:1},{transform:'translateY('+(y1-y0)+'px)',opacity:0}],{duration:720,delay:LAND+10,easing:'cubic-bezier(.45,0,.4,1)',fill:'both'})});
+ // 4) le noir s'efface, l'interface se pose en cascade
  e.classList.add('out','mo2');
- requestAnimationFrame(function(){requestAnimationFrame(function(){M.style.transition='opacity .5s ease .7s,transform .7s cubic-bezier(.16,1,.3,1) .7s';M.style.opacity='1';M.style.transform='translateY(0px)'})});
- setTimeout(function(){bd.style.opacity='';ov.remove();e.remove();M.style.transition=M.style.opacity=M.style.transform='';an.forEach(function(x){try{x.cancel()}catch(y){}})},P+F+820)}
+ var ui=[document.querySelector('main>h1'),document.querySelector('#idc'),bd.closest('.card'),document.querySelector('#lmus'),document.querySelector('main>.tabs')].filter(Boolean);
+ ui.forEach(function(el,i){A(el,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:620,delay:LAND-260+i*75,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})});
+ setTimeout(function(){bd.style.transition='none';bd.style.opacity='';bd.getBoundingClientRect();ov.remove();e.remove();an.forEach(function(x){try{x.cancel()}catch(y){}});requestAnimationFrame(function(){bd.style.transition=''})},LAND+1320)}
 // Sortie de l'écran d'ouverture : le logo fonce vers l'écran (zoom accéléré) et l'appli apparaît
 // à travers lui dans un cercle qui s'agrandit depuis le centre du personnage.
 function splashOut(e){if(!e)return;var M=document.querySelector('main'),lg=e.querySelector('.lg'),fg=e.querySelector('.sfg'),red=false;
  try{red=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(x){}
  if(red||!M||!lg||!fg){e.classList.add('out','fade');setTimeout(function(){e.remove()},450);return}
  var tg=(typeof tab!=='undefined'&&tab===2)?document.querySelector('#bodies svg'):null;
- if(tg&&tg.getBoundingClientRect().height>60){try{morphSil(e,M,fg);return}catch(x){var bd0=document.querySelector('#bodies');if(bd0)bd0.style.opacity=''}}
+ if(tg&&tg.getBoundingClientRect().height>60){try{morphSil(e,M,fg);return}catch(x){var bd0=document.querySelector('#bodies');if(bd0){bd0.style.transition='';bd0.style.opacity=''}}}
  var lr=lg.getBoundingClientRect(),fr=fg.getBoundingClientRect(),cx=fr.left+fr.width/2,cy=fr.top+fr.height*.5;
  lg.style.transformOrigin=(cx-lr.left)+'px '+(cy-lr.top)+'px';
  var cp=function(r){var v='circle('+r+'px at '+cx+'px '+cy+'px)';M.style.clipPath=v;M.style.webkitClipPath=v};
