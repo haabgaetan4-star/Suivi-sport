@@ -145,8 +145,8 @@ main{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;right:0;ove
 
 /* DA "Braise" */
 :root{--ac:#c2401c;--g1:#ffb07a;--g2:#f0602c;--g3:#b92a17}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#000;--tx:#f7efea;--mu:#a89087;--ac:#e2532a;--bd:#272727}}
-:root[data-theme="dark"]{--bg:#000;--card:#000;--tx:#f7efea;--mu:#a89087;--ac:#e2532a;--bd:#272727}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#000;--tx:#fff;--mu:#fff;--ac:#e2532a;--bd:#272727}}
+:root[data-theme="dark"]{--bg:#000;--card:#000;--tx:#fff;--mu:#fff;--ac:#e2532a;--bd:#272727}
 h1{color:var(--ac)}h1 #ttl{background:linear-gradient(var(--g2),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 #gear{color:var(--g2)}.tabs button.on i{color:var(--g2)}
 .add,.sa.on,.seg button.on{background-image:linear-gradient(var(--g2),var(--g2))}
@@ -189,7 +189,7 @@ button:active,.ph:active,#pnm:active{transform:scale(.93);filter:brightness(1.18
 
 html,html *{touch-action:pan-x pan-y}
 #land{display:none}
-@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#land{display:flex;position:fixed;inset:0;z-index:9999;background:#000;color:#f7efea;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:16px;text-align:center;padding:20px}#land svg{width:54px;height:54px;color:var(--g2)}}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#land{display:flex;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:16px;text-align:center;padding:20px}#land svg{width:54px;height:54px;color:var(--g2)}}
 
 html{background:#000}
 #splash{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s}
@@ -224,7 +224,7 @@ html{background:#000}
 
 /* tableau de bord "écrit sur le muscle" */
 .bz.zm .m.sel{fill:#d9502a!important;fill-opacity:1!important;stroke:none!important;animation:none!important}
-#mus{align-items:stretch;--cx:50%;--cy:40%;--tx:#fff;--mu:rgba(255,236,226,.78);--bd:rgba(255,255,255,.2);--card:rgba(10,10,10,.3);--bg:transparent;--ac:#ffe6d6;color:#fff;
+#mus{align-items:stretch;--cx:50%;--cy:40%;--tx:#fff;--mu:#fff;--bd:rgba(255,255,255,.2);--card:rgba(10,10,10,.3);--bg:transparent;--ac:#ffe6d6;color:#fff;
  background:linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(#e25a30,#e25a30)!important;animation:none!important}
 #mus .sheet{background:transparent!important;max-height:none;height:100%;box-sizing:border-box;border-radius:0;padding-top:calc(14px + env(safe-area-inset-top,0px));animation:none!important}
 #mus .sh{top:calc(-14px - env(safe-area-inset-top,0px));background:transparent}
@@ -273,11 +273,11 @@ html{background:#000}
 #mfill.shrink{transition:transform .5s cubic-bezier(.8,0,.55,1)}
 
 /* tableau de bord muscle : fond sombre, en-tête braise */
-#mus{--tx:#f7efea;--mu:#a89087;--bd:rgba(75,75,75,.4);--card:rgba(0,0,0,.92);--ac:#e2532a;color:#f7efea;
+#mus{--tx:#fff;--mu:#fff;--bd:rgba(75,75,75,.4);--card:rgba(0,0,0,.92);--ac:#e2532a;color:#fff;
  background:linear-gradient(transparent,transparent) 0 0/18px 18px,linear-gradient(#d9502a,#d9502a)!important}
 #mus .mxc{background:linear-gradient(rgba(0,0,0,.95),rgba(0,0,0,.95));border-color:rgba(75,75,75,.45);padding:12px 12px 10px;border-radius:14px;margin-top:10px}
 #mus .mxc .d b{font-size:16px}#mus .trd b{color:var(--ac)}
-#mus .day{color:rgba(255,236,226,.85)}
+#mus .day{color:#fff}
 .mkp{display:flex;gap:8px;margin:8px 0 10px}.mkp>div{flex:1;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;min-width:0}.mkp>div:last-child{flex:.7}
 .mkp span{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkp b{font-family:Oswald,sans-serif;font-size:24px;font-weight:600;line-height:1.15;display:inline-block}
 .mkp .tg{font-size:12px;font-weight:700;margin-left:8px;display:inline-block;color:var(--mu)}.tg.up,em.up{color:#5fd38d}.tg.dn,em.dn{color:#f2776b}.tg.eq,em.eq{color:var(--mu)}
@@ -410,7 +410,7 @@ h1 #ttl{background:none;color:var(--g2);-webkit-text-fill-color:var(--g2)}
 #mus .mlist .mxt em.rp{background:var(--g2);color:#fff}
 #mus .mlist .mxt em.rs{border:1px solid var(--g2);color:var(--g2)}
 #mus .mlist .mxt>span.mxs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-#mus .mlist .mxs i{font-style:normal;font-size:13px;color:#e8d8d0;background:rgba(255,255,255,.08);border-radius:8px;padding:3px 8px}
+#mus .mlist .mxs i{font-style:normal;font-size:13px;color:#fff;background:rgba(255,255,255,.08);border-radius:8px;padding:3px 8px}
 #mus .mlist .mxs b{color:#fff;font-weight:700;font-size:14px}
 #mus .mlist .chev{color:var(--mu);font-size:24px;line-height:1;flex:none}
 #nw,#sed{z-index:20}
@@ -759,7 +759,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .rgc .pen .pen,#home .rgc .pen svg{width:17px;height:17px;margin:0!important;stroke:var(--mu)}
 #home .rgc .meta{font-size:12px;color:var(--mu)}
 #home .rgc .chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px;min-height:20px}
-#home .rgc .chips i{font-style:normal;font-size:10.5px;padding:3px 7px;border-radius:999px;background:#1b1b1b;color:#e8d8d0}
+#home .rgc .chips i{font-style:normal;font-size:10.5px;padding:3px 7px;border-radius:999px;background:#1b1b1b;color:#fff}
 #home .rgc .go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1px solid var(--g2);border-radius:12px;background:none;color:var(--g2);font:inherit;font-weight:700;font-size:14px}
 #home .rgc .go svg{width:15px;height:15px;margin:0!important}
 #home .rnew{border:1px dashed #343434;background:none;align-items:center;justify-content:center;min-height:150px;text-align:center}
@@ -830,7 +830,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #exs .lxh .t{flex:1;min-width:0}
 #exs .lxh .t b{display:block;font-size:18px;line-height:1.2}
 #exs .lxh .t>span{display:block;font-size:13px;color:var(--mu);margin-top:2px}
-#exs .lxh .rp{display:inline-flex;align-items:center;gap:2px;margin-top:8px;padding:0 4px 0 10px;border-radius:999px;background:#1b1b1b;font-size:12px;color:#e8d8d0;white-space:nowrap}
+#exs .lxh .rp{display:inline-flex;align-items:center;gap:2px;margin-top:8px;padding:0 4px 0 10px;border-radius:999px;background:#1b1b1b;font-size:12px;color:#fff;white-space:nowrap}
 #p1 #exs .lxh .rp select{width:auto;margin:0;padding:6px 4px;border:0;background:none;color:var(--g2);font:inherit;font-size:13px;font-weight:700;-webkit-appearance:none;appearance:none}
 #exs .lxh .tools{display:flex;gap:6px;flex:none}
 #exs .lxh .tools button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:#000;color:var(--mu);display:flex;align-items:center;justify-content:center;padding:0}
@@ -863,7 +863,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #rbar .rring{position:relative;width:64px;height:64px;flex:none}
 #rbar svg{width:64px;height:64px;transform:rotate(-90deg)}
 #rbar circle{fill:none;stroke-width:6}
-#rbar .rbg{stroke:#2a1d1a}
+#rbar .rbg{stroke:#262626}
 #rbar .rfg{stroke:var(--g2);stroke-linecap:round;stroke-dasharray:175.93;stroke-dashoffset:0;transition:stroke-dashoffset .5s linear}
 #rbar #rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Oswald,"Avenir Next Condensed",sans-serif;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
 #rbar .rr{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -909,8 +909,8 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .pst.ok svg{width:14px;height:14px}
 #home .pst.td{color:var(--g2)}
 #home button.pmv{flex:none;width:auto;margin:0;padding:5px 10px;border:1px solid #343434;border-radius:999px;background:none;color:var(--g2);font:inherit;font-size:12px;font-weight:700}
-#home .ppl.rest{background:none;border-color:#1d1d1d;color:#6f5c55;font-size:13px;min-height:40px}
-#home .ppl.none{background:none;color:#4d3f3a;font-size:13px;min-height:40px}
+#home .ppl.rest{background:none;border-color:#1d1d1d;color:#fff;font-size:13px;min-height:40px}
+#home .ppl.none{background:none;color:#fff;font-size:13px;min-height:40px}
 #home .ppl.add{background:none;border:1px dashed #343434;color:var(--g2);font-weight:700;font-size:13.5px;justify-content:center;min-height:40px}
 #home .ppl,#home button.pmv{text-transform:none;letter-spacing:0}
 #home .hrep{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #212121;font-size:13px;color:var(--mu);cursor:pointer;text-align:left}
@@ -967,9 +967,9 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .pdc.miss{opacity:.6}
 #home .pdc.miss .pt>span{text-decoration:line-through;color:var(--mu)}
 #home .pdc.rest{background:none;border-color:#1d1d1d}
-#home .pdc.rest .pt>span{color:#6f5c55}
+#home .pdc.rest .pt>span{color:#fff}
 #home .pdc.none{background:none}
-#home .pdc.none .pt>span{color:#4d3f3a}
+#home .pdc.none .pt>span{color:#fff}
 #home .pdc.add{background:none;border:1px dashed #343434}
 #home .pdc.add.td{border:1px dashed var(--g2)}
 #home .pdc.add .pt>span{font-size:20px;font-weight:400;color:var(--g2)}
@@ -995,7 +995,7 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .rav img{width:100%;height:100%;object-fit:cover}
 #home .rav svg{width:11px!important;height:15px!important;max-width:11px!important}
 #home .rav.more{background:#1b1b1b;color:var(--mu);font-size:10px;font-weight:700}
-#home .rgmu{flex:1;min-width:0;font-size:12px;color:#cdbab2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .rgmu{flex:1;min-width:0;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #home .rgo{flex:none;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:50%;background:var(--g2);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(240,96,44,.25)}
 #home .rgo svg{width:20px;height:20px;margin:0 0 0 2px!important}
 #home .rgempty{font-size:13px;margin:0 2px 8px;text-align:left}
@@ -1060,7 +1060,7 @@ main{padding-left:8px;padding-right:8px}
 #p1 #exs .ltop .tools{gap:2px;margin-right:-6px}
 #p1 #exs .ltop .tools button,#p1 #exs .ltop .tools button.rpl{width:34px;height:34px;padding:0;border:0;background:none;box-shadow:none;border-radius:10px;-webkit-tap-highlight-color:transparent}
 #p1 #exs .ltop .tools button:active{background:rgba(255,255,255,.08)}
-#exs .ltop .tools .pen,#exs .ltop .tools .rpl .pen{width:19px;height:19px;stroke:#c9b8b0}
+#exs .ltop .tools .pen,#exs .ltop .tools .rpl .pen{width:19px;height:19px;stroke:#fff}
 
 /* ---- v172 : « En cours » plus grand, point clignotant ---- */
 #exs .ltop .lbadge{display:flex;align-items:center;gap:9px;font-size:17px;line-height:1;letter-spacing:.05em;white-space:nowrap}
@@ -1111,15 +1111,15 @@ main{padding-left:8px;padding-right:8px}
 #lmus .lmn{flex:1;min-width:0;font-size:15px}
 #lmus .lmc{flex:none;font-size:14px;color:var(--mu);white-space:nowrap}
 #lmus .lmc b{font-size:16px;font-weight:700;color:var(--g2)}
-#lmus .lmc.z{color:#5c4a44}
+#lmus .lmc.z{color:#fff}
 
 /* ---- v179 : deux colonnes — séries (muscle principal) et ½ séries (muscle secondaire) ---- */
 #lmus .lmk{display:flex;justify-content:flex-end;gap:0;margin:6px 2px -6px}
 #lmus .lmk span{width:62px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
 #lmus .lmc{width:62px;flex:none;text-align:center;font-size:16px}
 #lmus .lmc b{font-size:17px;font-weight:700;color:var(--g2)}
-#lmus .lmc.s b{color:#e8a27f}
-#lmus .lmc i{font-style:normal;color:#5c4a44}
+#lmus .lmc.s b{color:#fff}
+#lmus .lmc i{font-style:normal;color:#fff}
 
 /* ---- v181 : total en vert dans la zone, zone réglable par muscle ---- */
 #lmus .lmc.ok b{color:#5fd38d}
@@ -1149,8 +1149,8 @@ main{padding-left:8px;padding-right:8px}
 #nms .mt.on{border-color:#f0602c;background:#000;font-weight:700}
 #nms .mt.on .mtf{border-color:rgba(240,96,44,.6)}
 #nms .mt.on::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#f0602c}
-#nms .mt.sec.on{border-color:#e8a27f;background:#000;color:#e8a27f}
-#nms .mt.sec.on::after{background:#e8a27f}
+#nms .mt.sec.on{border-color:#fff;background:#000;color:#fff}
+#nms .mt.sec.on::after{background:#fff}
 #nms .mt:disabled{opacity:.28}
 .ntog.hide{display:none}
 /* ---- v188 : couleur de séance, semaine prochaine, séries de la semaine ---- */
@@ -1180,7 +1180,7 @@ main{padding-left:8px;padding-right:8px}
 .hwk .wsc1 b{font-weight:700}
 .hwk .wsc1 i{font-style:normal;color:#444}
 .hwk .wsc1.d b{color:var(--tx)}
-.hwk .wsc1.p b{color:#e8a27f}
+.hwk .wsc1.p b{color:#fff}
 .hwk .wsc1.t b{color:var(--g2)}
 .hwk .wsc1.ok b{color:#5fd38d}
 .hwk .wsf{margin:10px 0 2px;font-size:11px;line-height:1.35;color:var(--mu)}
@@ -1203,6 +1203,9 @@ main{padding-left:8px;padding-right:8px}
 #rte .rsg.rrs select{width:100%;height:32px;margin:0;padding:0 26px 0 10px;border-radius:10px;font-size:14px;box-sizing:border-box}
 #rte .rtc2 .stp button{width:28px;height:30px}
 #rte .rtc2 .stp b{min-width:24px}
+
+/* ---- v191 : textes blancs ou orange, plus de beige/orangé ; icône « Garder ce planning » alignée ---- */
+.hrep svg{margin:0!important;display:block;align-self:center}
 </style></head>
 <body><div id="splash" class="md"><div class="lg"><img class="sfg" src="splash-fig.png" alt=""><div class="stx" role="img" aria-label="Focus"><span class="lt" style="width:13.894%;animation-name:mdfx0;animation-delay:0.94s"><i><svg viewBox="60 -821 350 833"><path transform="scale(1,-1)" d="M60 0V810H410V689H239V485H388V360H239V0Z"/></svg></i></span><span class="lt" style="width:19.373%;margin-left:2.779%;animation-name:mdfx1;animation-delay:0.88s"><i><svg viewBox="49 -821 488 833"><path transform="scale(1,-1)" d="M292 -12Q201 -12 148.0 20.0Q95 52 72.0 112.0Q49 172 49 255V556Q49 640 72.0 699.0Q95 758 148.0 789.5Q201 821 292 821Q384 821 437.5 789.5Q491 758 514.0 699.0Q537 640 537 556V255Q537 172 514.0 112.0Q491 52 437.5 20.0Q384 -12 292 -12ZM292 115Q320 115 333.0 129.0Q346 143 350.0 165.0Q354 187 354 210V600Q354 624 350.0 645.5Q346 667 333.0 681.0Q320 695 292 695Q266 695 253.0 681.0Q240 667 236.0 645.5Q232 624 232 600V210Q232 187 235.5 165.0Q239 143 251.5 129.0Q264 115 292 115Z"/></svg></i></span><span class="lt" style="width:18.896%;margin-left:2.779%;animation-name:mdfx2;animation-delay:0.82s"><i><svg viewBox="49 -821 476 833"><path transform="scale(1,-1)" d="M292 -12Q200 -12 146.5 21.5Q93 55 71.0 115.5Q49 176 49 258V550Q49 634 71.0 694.5Q93 755 146.5 788.0Q200 821 292 821Q382 821 432.5 791.5Q483 762 504.0 709.0Q525 656 525 587V517H350V598Q350 622 347.5 644.0Q345 666 333.0 680.5Q321 695 292 695Q264 695 250.5 680.0Q237 665 233.5 642.5Q230 620 230 595V214Q230 187 234.5 164.5Q239 142 252.5 128.5Q266 115 292 115Q320 115 332.0 129.5Q344 144 347.0 167.0Q350 190 350 214V299H525V229Q525 160 504.5 105.5Q484 51 433.5 19.5Q383 -12 292 -12Z"/></svg></i></span><span class="lt" style="width:19.055%;margin-left:2.779%;animation-name:mdfx3;animation-delay:0.88s"><i><svg viewBox="54 -821 480 833"><path transform="scale(1,-1)" d="M294 -12Q201 -12 148.5 18.5Q96 49 75.0 107.5Q54 166 54 251V810H231V224Q231 199 235.0 174.0Q239 149 252.5 133.0Q266 117 294 117Q323 117 336.0 133.0Q349 149 352.5 174.0Q356 199 356 224V810H534V251Q534 166 512.5 107.5Q491 49 439.0 18.5Q387 -12 294 -12Z"/></svg></i></span><span class="lt" style="width:17.666%;margin-left:2.779%;animation-name:mdfx4;animation-delay:0.94s"><i><svg viewBox="42 -821 445 833"><path transform="scale(1,-1)" d="M275 -12Q199 -12 148.0 15.0Q97 42 71.0 98.5Q45 155 42 245L195 268Q196 216 204.5 184.0Q213 152 228.5 138.0Q244 124 266 124Q294 124 302.5 143.0Q311 162 311 183Q311 233 287.0 267.5Q263 302 222 337L152 398Q106 437 74.5 486.5Q43 536 43 609Q43 712 104.0 766.5Q165 821 270 821Q335 821 374.5 799.0Q414 777 434.5 741.5Q455 706 462.5 666.5Q470 627 471 591L317 572Q316 608 312.5 634.5Q309 661 298.0 675.5Q287 690 264 690Q239 690 227.5 669.0Q216 648 216 627Q216 582 237.5 553.5Q259 525 294 494L361 435Q414 390 450.5 333.0Q487 276 487 192Q487 135 461.0 88.5Q435 42 387.5 15.0Q340 -12 275 -12Z"/></svg></i></span></div></div></div>
 <div id="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone à la verticale</b></div>
@@ -1309,7 +1312,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 190</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 191</p>
  </div></div>
 </main>
 <script>
