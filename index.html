@@ -1227,8 +1227,8 @@ main{padding-left:8px;padding-right:8px}
 #splash .lg{margin-top:0}
 
 /* ---- v196 : ouverture — le logo se transforme en silhouettes (morphSil) ---- */
-#splash.md.out.mo2{background-color:transparent!important;opacity:1!important;visibility:visible!important;pointer-events:none;transition:background-color .6s cubic-bezier(.4,0,.2,1) .78s!important}
-#splash.md.out.mo2 .lg{animation:none!important}
+#splash.md.out.mo2{background-color:transparent!important;opacity:1!important;visibility:visible!important;pointer-events:none;transition:background-color .5s cubic-bezier(.4,0,.2,1) .6s!important}
+#splash.md.out.mo2 .lg{animation:none!important;transform:none!important;filter:none!important;transition:none!important}
 
 /* ---- v197 : intro en motion design — mise au point, reflet balayé ---- */
 #splash .lg .shn{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,236,226,.0) 42%,rgba(255,240,232,.85) 50%,rgba(255,236,226,0) 58%,rgba(255,255,255,0) 62%) 120% 0/240% 100% no-repeat;-webkit-mask:url(splash-fig.png) center/100% 100% no-repeat;mask:url(splash-fig.png) center/100% 100% no-repeat}
@@ -1345,7 +1345,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 197</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 198</p>
  </div></div>
 </main>
 <script>
@@ -2444,57 +2444,90 @@ render();load();setTimeout(goCur,60);
 //  4. l'interface se pose en cascade autour.
 function morphSil(e,M,fg){
  var bd=document.querySelector('#bodies'),svgs=[].slice.call(document.querySelectorAll('#bodies svg'));if(svgs.length<2)throw 0;
- var fr=fg.getBoundingClientRect(),fcx=fr.left+fr.width/2,fcy=fr.top+fr.height/2,an=[],A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a},
+ var fr=fg.getBoundingClientRect(),fx=fr.width/498,fy=fr.height/396,fcx=fr.left+fr.width/2,fcy=fr.top+fr.height/2,an=[],A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a},
   mk=function(css,par){var d=document.createElement('div');d.style.cssText=css;(par||ov).appendChild(d);return d};
  var R=svgs.map(function(v){var b=v.getBoundingClientRect(),vb=v.viewBox.baseVal,sc=Math.min(b.width/vb.width,b.height/vb.height),w=vb.width*sc,h=vb.height*sc;return {b:b,w:w,h:h,l:b.left+(b.width-w)/2,t:b.top+(b.height-h)/2}});
  var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');ov.style.cssText='position:fixed;inset:0;z-index:10001;pointer-events:none;overflow:hidden';document.body.appendChild(ov);
- var T1=230,T2=360,F=920,EZ='cubic-bezier(.65,0,.22,1)',N=14,LAND=T2+F;
+ var T1=200,T2=310,F=780,EZ='cubic-bezier(.65,0,.22,1)',N=14,LAND=T2+F,
+  // Le logo (PNG 498×396) est découpé en pièces : buste, épaules, bras, avant-bras et barre.
+  // Pivots : épaule SP, coude EL, poing HD ; MID = milieu des épaules (point d'ancrage sur la silhouette).
+  SP=[205,212],EL=[140,150],HD=[140,48],MID=[249,212],
+  P_FA=[[117,26],[164,26],[164,64],[160,80],[162,104],[165,140],[150,160],[124,160],[116,130],[113,90],[117,64]],
+  P_UA=[[198.5,236.2],[178.9,245.2],[143.3,233.3],[105.2,172],[151.4,123.6],[227.2,194.5],[227.5,205.8]],
+  P_BD=[[150,300],[150,262],[143.3,233.3],[178.9,245.2],[227.2,194.5],[220,186],[218,100],[280,100],[278,186],[270.8,194.5],[319.1,245.2],[354.7,233.3],[348,262],[348,300],[345,396],[153,396]],
+  P_BAR=[[0,0],[249,0],[249,64],[163,64],[163,26],[117,26],[117,66],[100,68],[100,140],[0,140]],
+  // Pose d'arrivée (bras le long du corps, comme sur la silhouette) : rotations, raccourcissement, affinement
+  A1=-118.2,A2=-56.1,K1=.767,K2=.648,KW=.7,SH=4.5,
+  mir=function(P){return P.map(function(p){return [498-p[0],p[1]]})},
+  pc=function(p){return (p[0]/4.98).toFixed(3)+'% '+(p[1]/3.96).toFixed(3)+'%'},
+  pg=function(P){return 'polygon('+P.map(pc).join(',')+')'},
+  piece=function(par,clip,org){var i=fg.cloneNode();i.removeAttribute('class');i.alt='';i.decoding='sync';i.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0;-webkit-clip-path:'+clip+';clip-path:'+clip+(org?';transform-origin:'+pc(org):'');par.appendChild(i);return i},
+  box=function(par,org){return mk('position:absolute;inset:0;transform-origin:'+pc(org),par)},
+  dg=function(v){return Math.atan2(v[1],v[0])*180/Math.PI},
+  ax=function(f,k,w){return 'rotate('+f+'deg) scale('+k+','+w+') rotate('+(-f)+'deg)'},
+  EKF=[{easing:'cubic-bezier(.55,0,.35,1)'},{offset:.68,easing:'ease-in-out'},{}],
+  kf=function(a,b,c){return [Object.assign({transform:a},EKF[0]),Object.assign({transform:b},EKF[1]),Object.assign({transform:c},EKF[2])]};
  bd.style.transition='none';bd.style.opacity='0';
  // 1) anticipation : tassement puis détente (sur le vrai logo)
  A(fg,[{transform:'translateY(0) scale(1,1)',filter:'brightness(1)'},{offset:T1/T2,transform:'translateY(5px) scale(1.05,.93)',filter:'brightness(1.12)',easing:'cubic-bezier(.3,0,.2,1)'},{transform:'translateY(-7px) scale(.96,1.09)',filter:'brightness(1.55)'}],{duration:T2,easing:'ease-in-out',fill:'forwards'});
- A(fg,[{opacity:1},{opacity:0}],{duration:1,delay:T2,fill:'forwards'});
+ A(fg,[{opacity:1},{opacity:0}],{duration:1,delay:T2+60,fill:'forwards'});
  //    onde de choc + éclair au moment de la détente
  var ring=mk('position:absolute;left:'+(fcx-70)+'px;top:'+(fcy-70)+'px;width:140px;height:140px;border-radius:50%;border:2px solid rgba(255,150,100,.95);box-shadow:0 0 22px 4px rgba(240,96,44,.55),inset 0 0 18px rgba(240,96,44,.45);opacity:0');
- A(ring,[{transform:'scale(.35)',opacity:0},{offset:.12,opacity:.95},{transform:'scale(3.4)',opacity:0}],{duration:820,delay:T2-60,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
+ A(ring,[{transform:'scale(.35)',opacity:0},{offset:.12,opacity:.95},{transform:'scale(3.4)',opacity:0}],{duration:720,delay:T2-60,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
  var ring2=mk('position:absolute;left:'+(fcx-70)+'px;top:'+(fcy-70)+'px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.6);opacity:0');
- A(ring2,[{transform:'scale(.3)',opacity:0},{offset:.15,opacity:.7},{transform:'scale(2.4)',opacity:0}],{duration:700,delay:T2+40,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
+ A(ring2,[{transform:'scale(.3)',opacity:0},{offset:.15,opacity:.7},{transform:'scale(2.4)',opacity:0}],{duration:600,delay:T2+30,easing:'cubic-bezier(.15,.8,.25,1)',fill:'both'});
  var fl=mk('position:absolute;left:'+(fcx-200)+'px;top:'+(fcy-200)+'px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,120,.55) 0%,rgba(240,96,44,.28) 32%,rgba(240,96,44,0) 68%);opacity:0');
- A(fl,[{transform:'scale(.5)',opacity:0},{offset:.25,transform:'scale(1)',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:760,delay:T2-80,easing:'ease-out',fill:'both'});
+ A(fl,[{transform:'scale(.5)',opacity:0},{offset:.25,transform:'scale(1)',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:640,delay:T2-80,easing:'ease-out',fill:'both'});
+ var at='position:fixed;left:'+fr.left+'px;top:'+fr.top+'px;width:'+fr.width+'px;height:'+fr.height+'px;margin:0;transform-origin:'+pc(MID)+';opacity:0';
+ // 2) la barre se brise dans l'onde de choc : chaque moitié s'écarte, brille et se dissout
+ [-1,1].forEach(function(sg){var b=mk(at);piece(b,pg(sg<0?P_BAR:mir(P_BAR)));
+  A(b,[{transform:'translate(0px,-7px) rotate(0deg) scale(.96,1.09)',opacity:1,filter:'brightness(1.55) blur(0px)'},{offset:.22,transform:'translate('+(sg*8)+'px,-10px) rotate('+(-sg*2)+'deg) scale(.99,1.05)',opacity:1,filter:'brightness(2.3) blur(0px)'},{transform:'translate('+(sg*60)+'px,-24px) rotate('+(-sg*11)+'deg) scale(1.08,1.08)',opacity:0,filter:'brightness(3) blur(7px)'}],{duration:440,delay:T2,easing:'cubic-bezier(.2,.65,.3,1)',fill:'forwards'})});
  R.forEach(function(r,k){
-  var sg=k?1:-1,cx=r.l+r.w/2,cy=r.t+r.h*.42,dx=cx-fcx,dy=cy-fcy,sx=r.w*1.3/fr.width,sy=r.h*.74/fr.height,
+  var sg=k?1:-1,S=.0022*r.h/fx,tx=r.l+r.w*.5,ty=r.t+r.h*.215,dx=tx-(fr.left+MID[0]*fx),dy=ty-(fr.top+MID[1]*fy),
    // trajectoire en arc (Bézier quadratique) : on monte d'abord, puis on redescend se poser
-   px=dx*.5,py=Math.min(dy,0)-48,pt=function(u){var m=1-u;return [2*m*u*px+u*u*dx,2*m*u*py+u*u*dy]},
-   rot=function(u){return sg*7*Math.sin(Math.PI*u)},sc=function(u,a,b){return a+(b-a)*u},
+   px=dx*.95,py=Math.min(dy,0)-48,pt=function(u){var m=1-u;return [2*m*u*px+u*u*dx,2*m*u*py+u*u*dy]},
+   rot=function(u){return sg*6*Math.sin(Math.PI*u)},sc=function(u,a,b){return a+(b-a)*u},
    KL=[],KS=[];
-  for(var i=0;i<=N;i++){var u=i/N,q=pt(u),r0=rot(u),lx=sc(u,.96,sx),ly=sc(u,1.09,sy);
-   KL.push({offset:u,transform:'translate('+q[0]+'px,'+(q[1]-7*(1-u))+'px) rotate('+r0+'deg) scale('+lx+','+ly+')',opacity:u<.32?1:u<.72?1-(u-.32)/.4*.85:.15*(1-(u-.72)/.28),filter:'brightness('+(1.55+2*u)+') saturate('+(1-u)+') blur('+(u*4).toFixed(2)+'px)'});
-   KS.push({offset:u,transform:'translate('+(q[0]-dx)+'px,'+(q[1]-7*(1-u)-dy)+'px) rotate('+r0+'deg) scale('+(lx/sx)+','+(ly/sy)+')',opacity:u<.22?0:u<.6?(u-.22)/.38:1,filter:'brightness('+(1+1.8*(1-u))+') blur('+((1-u)*2.5).toFixed(2)+'px)'})}
-  // 2) le logo (copie) part en arc vers la silhouette
-  var im=fg.cloneNode();im.removeAttribute('class');im.alt='';
-  im.style.cssText='position:fixed;left:'+fr.left+'px;top:'+fr.top+'px;width:'+fr.width+'px;height:'+fr.height+'px;margin:0;transform-origin:50% 50%;will-change:transform,opacity,filter;visibility:visible;opacity:0';ov.appendChild(im);
-  A(im,KL,{duration:F,delay:T2,easing:EZ,fill:'both'});
+  for(var i=0;i<=N;i++){var u=i/N,q=pt(u),r0=rot(u),lx=sc(u,.96,S),ly=sc(u,1.09,S),w=u<.55?0:(u-.55)/.45;
+   KL.push({offset:u,transform:'translate('+q[0]+'px,'+(q[1]-7*(1-u))+'px) rotate('+r0+'deg) scale('+lx+','+ly+')',opacity:Math.max(0,1-w*1.12),filter:'brightness('+(u<.3?1.55-1.5*u:1.1+1.5*w).toFixed(3)+') saturate('+(1-.8*w).toFixed(3)+') blur('+(w*3).toFixed(2)+'px)'});
+   KS.push({offset:u,transform:'translate('+(q[0]-dx)+'px,'+(q[1]-7*(1-u)-dy)+'px) rotate('+r0+'deg) scale('+(lx/S)+','+(ly/S)+')',opacity:u<.45?0:u<.85?(u-.45)/.4:1,filter:'brightness('+(1+1.8*(1-u))+') blur('+((1-u)*2.5).toFixed(2)+'px)'})}
+  // 3) le personnage (sans la barre) part en arc vers la silhouette en baissant les bras
+  var pp=mk(at+';will-change:transform,opacity,filter');
+  piece(pp,pg(P_BD));
+  [SP,[498-SP[0],SP[1]]].forEach(function(c){piece(pp,'ellipse(4.418% 5.556% at '+pc(c)+')')});
+  [-1,1].forEach(function(s){var L=s<0,sp=L?SP:[498-SP[0],SP[1]],el=L?EL:[498-EL[0],EL[1]],hd=L?HD:[498-HD[0],HD[1]],
+    f1=dg([el[0]-sp[0],el[1]-sp[1]]),f2=dg([hd[0]-el[0],hd[1]-el[1]]),a1=L?A1:-A1,a2=L?A2:-A2,
+    ex=(sp[0]+K1*(el[0]-sp[0])-el[0])*fx,ey=(sp[1]+K1*(el[1]-sp[1])-el[1])*fy,sh=s*SH*fx,o={duration:520,delay:T2+40,fill:'both'},o2={duration:540,delay:T2+100,fill:'both'};
+   var ua=box(pp,sp),ui=piece(ua,pg(L?P_UA:mir(P_UA)),sp),ft=box(ua,el),fw=box(ft,el),fi=piece(fw,pg(L?P_FA:mir(P_FA)),el);
+   A(ua,kf('translateX(0px) rotate(0deg)','translateX('+sh+'px) rotate('+a1*1.07+'deg)','translateX('+sh+'px) rotate('+a1+'deg)'),o);
+   A(ui,kf(ax(f1,1,1),ax(f1,K1,KW),ax(f1,K1,KW)),o);
+   A(ft,kf('translate(0px,0px)','translate('+ex+'px,'+ey+'px)','translate('+ex+'px,'+ey+'px)'),o);
+   //    l'avant-bras suit avec un léger retard (overlapping action) puis se stabilise
+   A(fw,kf('rotate(0deg)','rotate('+a2*1.15+'deg)','rotate('+a2+'deg)'),o2);
+   A(fi,kf(ax(f2,1,1),ax(f2,K2,KW),ax(f2,K2,KW)),o2)});
+  A(pp,KL,{duration:F,delay:T2,easing:EZ,fill:'forwards'});
   //    la silhouette suit la même trajectoire à l'envers, dans une enveloppe qui gère l'atterrissage
   var wr=mk('position:fixed;left:'+r.b.left+'px;top:'+r.b.top+'px;width:'+r.b.width+'px;height:'+r.b.height+'px;transform-origin:50% 88%');
   var c=svgs[k].cloneNode(true);c.classList.remove('zm','zo','zh');
   c.querySelectorAll('mask[id]').forEach(function(m){var o=m.id,nw=o+'_mo';m.id=nw;c.querySelectorAll('[mask]').forEach(function(x){if(x.getAttribute('mask')==='url(#'+o+')')x.setAttribute('mask','url(#'+nw+')')})});
-  c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;margin:0;transform-origin:'+(cx-r.b.left)+'px '+(cy-r.b.top)+'px;will-change:transform,opacity,filter';wr.appendChild(c);
+  c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;margin:0;transform-origin:'+(tx-r.b.left)+'px '+(ty-r.b.top)+'px;will-change:transform,opacity,filter';wr.appendChild(c);
   A(c,KS,{duration:F,delay:T2,easing:EZ,fill:'both'});
-  // 3) atterrissage : léger écrasement puis rebond (follow-through)
-  A(wr,[{transform:'scale(1,1)'},{offset:.28,transform:'scale(1.035,.965)'},{offset:.6,transform:'scale(.99,1.015)'},{transform:'scale(1,1)'}],{duration:460,delay:LAND-90,easing:'ease-out',fill:'both'});
+  // 4) atterrissage : léger écrasement puis rebond (follow-through)
+  A(wr,[{transform:'scale(1,1)'},{offset:.28,transform:'scale(1.035,.965)'},{offset:.6,transform:'scale(.99,1.015)'},{transform:'scale(1,1)'}],{duration:380,delay:LAND-80,easing:'ease-out',fill:'both'});
   //    les muscles s'allument au passage du faisceau, avec un éclat blanc qui retombe sur leur couleur
   [].slice.call(c.querySelectorAll('.m')).forEach(function(p){var bb;try{bb=p.getBBox()}catch(x){bb={y:0,height:0}}var vb=c.viewBox.baseVal,yn=Math.max(0,Math.min(1,(bb.y+bb.height*.35-vb.y)/vb.height)),f0=getComputedStyle(p).fill;
    var kf=[{opacity:0},{offset:.35,opacity:1},{opacity:1}];if(f0&&f0!=='none'&&!/rgba?\(0, 0, 0, 0\)|transparent/.test(f0)){kf[0].fill='#ffe3d6';kf[1].fill='#ffb48a';kf[2].fill=f0}
-   A(p,kf,{duration:520,delay:LAND+40+yn*640,easing:'ease-out',fill:'both'})})});
+   A(p,kf,{duration:400,delay:LAND+10+yn*460,easing:'ease-out',fill:'both'})})});
  //    faisceau de scan sur les deux corps
  var x0=Math.min(R[0].l,R[1].l)-14,x1=Math.max(R[0].l+R[0].w,R[1].l+R[1].w)+14,y0=Math.min(R[0].t,R[1].t),y1=Math.max(R[0].t+R[0].h,R[1].t+R[1].h);
  var sc1=mk('position:absolute;left:'+x0+'px;top:'+y0+'px;width:'+(x1-x0)+'px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(240,96,44,0),rgba(255,214,190,.95) 20%,#fff 50%,rgba(255,214,190,.95) 80%,rgba(240,96,44,0));box-shadow:0 0 14px 3px rgba(240,96,44,.55);opacity:0');
  var sc2=mk('position:absolute;left:'+x0+'px;top:'+(y0-60)+'px;width:'+(x1-x0)+'px;height:60px;background:linear-gradient(180deg,rgba(240,96,44,0),rgba(240,96,44,.16));opacity:0;-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)');
- [sc1,sc2].forEach(function(el){A(el,[{transform:'translateY(0px)',opacity:0},{offset:.08,opacity:1},{offset:.9,opacity:1},{transform:'translateY('+(y1-y0)+'px)',opacity:0}],{duration:720,delay:LAND+10,easing:'cubic-bezier(.45,0,.4,1)',fill:'both'})});
- // 4) le noir s'efface, l'interface se pose en cascade
+ [sc1,sc2].forEach(function(el){A(el,[{transform:'translateY(0px)',opacity:0},{offset:.08,opacity:1},{offset:.9,opacity:1},{transform:'translateY('+(y1-y0)+'px)',opacity:0}],{duration:560,delay:LAND,easing:'cubic-bezier(.45,0,.4,1)',fill:'both'})});
+ // 5) le noir s'efface, l'interface se pose en cascade
  e.classList.add('out','mo2');
  var ui=[document.querySelector('main>h1'),document.querySelector('#idc'),bd.closest('.card'),document.querySelector('#lmus'),document.querySelector('main>.tabs')].filter(Boolean);
- ui.forEach(function(el,i){A(el,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:620,delay:LAND-260+i*75,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})});
- setTimeout(function(){bd.style.transition='none';bd.style.opacity='';bd.getBoundingClientRect();ov.remove();e.remove();an.forEach(function(x){try{x.cancel()}catch(y){}});requestAnimationFrame(function(){bd.style.transition=''})},LAND+1320)}
+ ui.forEach(function(el,i){A(el,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:520,delay:LAND-240+i*65,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})});
+ setTimeout(function(){bd.style.transition='none';bd.style.opacity='';bd.getBoundingClientRect();ov.remove();e.remove();an.forEach(function(x){try{x.cancel()}catch(y){}});requestAnimationFrame(function(){bd.style.transition=''})},2000)}
 // Sortie de l'écran d'ouverture : le logo fonce vers l'écran (zoom accéléré) et l'appli apparaît
 // à travers lui dans un cercle qui s'agrandit depuis le centre du personnage.
 function splashOut(e){if(!e)return;var M=document.querySelector('main'),lg=e.querySelector('.lg'),fg=e.querySelector('.sfg'),red=false;
