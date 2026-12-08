@@ -1207,10 +1207,10 @@ main{padding-left:8px;padding-right:8px}
 /* ---- v191 : textes blancs ou orange, plus de beige/orangé ; icône « Garder ce planning » alignée ---- */
 .hrep svg{margin:0!important;display:block;align-self:center}
 
-/* ---- v193 : barre de repos « jauge » — le fond orange se vide, boutons ±30 en icônes, Passer rond noir ---- */
+/* ---- v193 : barre de repos « jauge » — le fond se remplit d’orange (v194), boutons ±30 en icônes, Passer rond noir ---- */
 #rbar{--rf:1;gap:10px;padding:9px 9px 9px 16px;border-radius:999px;overflow:hidden;background:#161616;border:1px solid #2a2a2a}
 #rbar svg{transform:none;margin:0!important}
-#rbar .rcf{position:absolute;left:0;top:0;bottom:0;width:calc(var(--rf)*100%);background:var(--g2);transition:width .5s linear;pointer-events:none}
+#rbar .rcf{position:absolute;left:0;top:0;bottom:0;width:calc((1 - var(--rf))*100%);background:var(--g2);transition:width .5s linear;pointer-events:none}
 #rbar .rct{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 #rbar .rct .rclk{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
 #rbar #rv{position:static;inset:auto;display:block;font-family:Oswald,"Avenir Next Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
@@ -1328,7 +1328,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 193</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 194</p>
  </div></div>
 </main>
 <script>
