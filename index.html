@@ -950,29 +950,34 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 #home .hero .hf{width:62px;height:86px}
 #home .hgo{height:44px;margin-top:10px;border-radius:14px;font-size:17px}
 #home .hgo svg{width:17px;height:17px}
-#home .pgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:2px}
-#home .pdc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;width:auto;min-height:100px;margin:0;padding:7px 2px 8px;border-radius:12px;border:1px solid transparent;background:#000;box-shadow:inset 0 3px 0 var(--pc,transparent);color:var(--tx);font:inherit;text-transform:none;letter-spacing:0;-webkit-tap-highlight-color:transparent}
-#home .pdc .pj{font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--mu)}
-#home .pdc .pnb{font-size:16px;line-height:1.1}
-#home .pdc .pt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;margin-top:3px}
-#home .pdc .pt>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;font-size:9.5px;line-height:1.2;text-align:center;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;color:var(--tx)}
-#home .pdc .pt em{display:flex;width:18px;height:18px;border-radius:50%;background:#173222;color:#4fbf76;align-items:center;justify-content:center}
+#home .pgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:4px}
+/* ---- v200 : calendrier de la semaine — bandeau couleur (jour) + gros numéro + jauge verticale (séance) ---- */
+#home .pdc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;width:auto;min-height:206px;margin:0;padding:0 0 4px;border-radius:12px;overflow:hidden;border:1px solid #1e1e1e;background:#0d0d0d;color:var(--tx);font:inherit;text-transform:none;letter-spacing:0;-webkit-tap-highlight-color:transparent}
+#home .pdc .pj{display:block;width:100%;padding:6px 0 5px;background:var(--pc,#1f1f1f);color:#000;font-size:10px;font-weight:800;letter-spacing:.06em;text-align:center}
+#home .pdc.rest .pj,#home .pdc.none .pj,#home .pdc.add .pj{background:#1f1f1f;color:rgba(255,255,255,.7)}
+#home .pdc .pnb{font-size:21px;font-weight:800;line-height:1;margin:8px 0 7px;color:#fff}
+#home .pdc .pt{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:calc(100% - 8px);box-sizing:border-box;margin:0;padding:10px 0;border-radius:9px;background:color-mix(in srgb,var(--pc,#444) 14%,#0a0a0a);border:1.5px solid color-mix(in srgb,var(--pc,#444) 75%,transparent)}
+#home .pdc .pt>span{writing-mode:vertical-rl;transform:rotate(180deg);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;max-height:100%;font-size:10px;font-weight:800;letter-spacing:.07em;line-height:1.1;text-transform:uppercase;color:var(--pc,#fff)}
+#home .pdc .pt em{position:absolute;top:6px;left:50%;margin-left:-10px;display:flex;width:20px;height:20px;border-radius:50%;background:#000;color:#4fbf76;align-items:center;justify-content:center}
 #home .pdc .pt em svg{width:11px;height:11px}
-#home .pdc.td{border-color:var(--g2)}
-#home .pdc.td .pj,#home .pdc.td .pnb{color:var(--g2)}
-#home .pdc.done{background:#122019}
-#home .pdc.done .pt>span{color:#cfe9d9}
-#home .pdc.moved{background:#141a16}
-#home .pdc.moved .pt>span{color:var(--mu)}
-#home .pdc.miss{opacity:.6}
-#home .pdc.miss .pt>span{text-decoration:line-through;color:var(--mu)}
-#home .pdc.rest{background:none;border-color:#1d1d1d}
-#home .pdc.rest .pt>span{color:#fff}
-#home .pdc.none{background:none}
-#home .pdc.none .pt>span{color:#fff}
-#home .pdc.add{background:none;border:1px dashed #343434}
-#home .pdc.add.td{border:1px dashed var(--g2)}
-#home .pdc.add .pt>span{font-size:20px;font-weight:400;color:var(--g2)}
+#home .pdc.done .pt{background:var(--pc);border-color:var(--pc);justify-content:flex-end;padding:31px 0 10px}
+#home .pdc.done .pt>span{color:#000}
+#home .pdc.moved .pt{justify-content:flex-end;padding:31px 0 10px;background:#122019;border-color:#173222}
+#home .pdc.moved .pt>span{color:rgba(255,255,255,.5)}
+#home .pdc.miss{opacity:.55}
+#home .pdc.miss .pt{background:none;border-style:dashed}
+#home .pdc.miss .pt>span{text-decoration:line-through}
+#home .pdc.rest .pt,#home .pdc.none .pt,#home .pdc.add .pt{background:none;border:1.5px dashed #2c2c2c}
+#home .pdc.rest .pt>span{color:rgba(255,255,255,.4)}
+#home .pdc.rest .pt::before{content:'';position:absolute;top:9px;left:50%;margin-left:-8px;width:16px;height:16px;background:rgba(255,255,255,.35);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+#home .pdc.none .pt>span,#home .pdc.add .pt>span{writing-mode:horizontal-tb;transform:none;letter-spacing:0;text-transform:none;font-weight:400;color:var(--mu)}
+#home .pdc.add .pt>span{font-size:22px;color:var(--g2)}
+#home .pdc.add{box-shadow:none}
+#home .pdc.add .pt{border-color:#333}
+#home .pdc.td{border:2px solid var(--g2);box-shadow:0 0 18px rgba(222,85,38,.3)}
+#home .pdc.td .pnb{color:var(--g2)}
+#home .pdc.td.rest .pj,#home .pdc.td.none .pj,#home .pdc.td.add .pj{background:var(--g2);color:#fff}
+#home .pdc.td.add .pt{border-color:var(--g2)}
 #home .pms{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--mu);text-align:left}
 #home .pms span{flex:1;min-width:0}
 #home .pms b{color:var(--tx)}
@@ -1003,15 +1008,6 @@ body.zin main,body.zin .tabs{animation:zin .6s cubic-bezier(.16,1,.3,1) both}
 /* ---- v164 : « Garder ce planning » plus bas, colonnes plus grandes ---- */
 #home .hwk{padding:14px 12px 8px}
 #home .hwk .hl,#home .hwk .pgl,#home .hwk .pms{padding:0 4px}
-#home .pgr{gap:4px}
-#home .pdc{min-height:122px;padding:9px 2px 10px;border-radius:13px}
-#home .pdc .pj{font-size:10.5px}
-#home .pdc .pnb{font-size:20px}
-#home .pdc .pt{margin-top:4px;gap:3px}
-#home .pdc .pt>span{font-size:10px;line-height:1.22}
-#home .pdc .pt em{width:21px;height:21px}
-#home .pdc .pt em svg{width:12px;height:12px}
-#home .pdc.add .pt>span{font-size:22px}
 #home .hrep{margin-top:8px;padding:7px 4px 0;font-size:12px;gap:8px}
 #home .hrep svg{width:15px;height:15px}
 #home .hrep input{width:36px;height:21px;border-radius:11px}
@@ -1345,7 +1341,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 199</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 200</p>
  </div></div>
 </main>
 <script>
