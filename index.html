@@ -1342,7 +1342,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 201</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 202</p>
  </div></div>
 </main>
 <script>
@@ -1878,9 +1878,14 @@ $('#cfgOrdL').onclick=function(e){var b=e.target.closest('[data-co]');if(!b)retu
 })();
 /* ---- Calculateur de disques ---- */
 var PLD=[25,20,15,10,5,2.5,1.25],PLC={25:'#d63e3e',20:'#3a6fd8',15:'#e0b532',10:'#3fa35b',5:'#e8e8e8','2.5':'#c0392b','1.25':'#9aa0a6'},plt=null,pltT=null;
+// Disques pour atteindre le poids visé W : charge = W − barre (ou machine à vide), répartie à égalité des deux côtés,
+// en prenant d'abord les plus gros disques. Si ça ne tombe pas pile, on garde le plus proche en dessous.
+function pltFill(c,W){var b=num(c.b)||0,side=Math.round((W-b)/2*1000)/1000,p={};
+ if(side>0)PLD.forEach(function(w){var n=Math.floor((side+1e-9)/w);if(n){p[w]=2*n;side=Math.round((side-n*w)*1000)/1000}});c.p=p}
+function pltRows(){document.querySelectorAll('#pltb2 .prow').forEach(function(r){var w=r.querySelector('[data-pp]').getAttribute('data-pp'),n=plt.c.p[w]||0;r.querySelector('b').textContent=n;r.classList.toggle('on',!!n)})}
 function pltCol(w){return PLC[String(w)]||'#8a8a8a'}
 function pltTot(c){var t=0;Object.keys(c.p).forEach(function(w){t+=num(w)*c.p[w]});return Math.round(((c.two?2*t:t)+(num(c.b)||0))*100)/100}
-function openPlt(i,j){var o=cur&&cur.ex[i];if(!o)return;data.plates=data.plates||{};var c=data.plates[o.x.toLowerCase()];c=c?JSON.parse(JSON.stringify(c)):{b:0,two:false,p:{}};delete c.ex;c.two=false;Object.keys(c.p).forEach(function(w){if(PLD.indexOf(num(w))<0)delete c.p[w]});plt={i:i,j:j,x:o.x,c:c};$('#pltt').textContent=o.x+' · série '+(j+1);renderPlt();$('#plt').classList.remove('hide');$('#plt .sheet').scrollTop=0}
+function openPlt(i,j){var o=cur&&cur.ex[i];if(!o)return;data.plates=data.plates||{};var c=data.plates[o.x.toLowerCase()];c=c?JSON.parse(JSON.stringify(c)):{b:0,two:false,p:{}};delete c.ex;c.two=false;Object.keys(c.p).forEach(function(w){if(PLD.indexOf(num(w))<0)delete c.p[w]});var tg=num(o.sets[j]&&o.sets[j].w);tg=tg>0?Math.round(tg*100)/100:0;plt={i:i,j:j,x:o.x,c:c,tg:tg,auto:!!tg};if(tg)pltFill(c,tg);$('#pltt').textContent=o.x+' · série '+(j+1)+(tg?' · '+fq(tg)+' kg':'');renderPlt();$('#plt').classList.remove('hide');$('#plt .sheet').scrollTop=0}
 function pltViz(c){var a=[];Object.keys(c.p).map(Number).sort(function(x,y){return y-x}).forEach(function(w){for(var k=0;k<c.p[w];k++)a.push(w)});
  var L=[],R=[];a.forEach(function(w,i){(i%2?L:R).push(w)});
  var H={25:92,20:92,15:82,10:70,5:54,2.5:44,1.25:36},T={25:13,20:12,15:10,10:9,5:7,2.5:6,1.25:5},W=340,cy=58,M=9,o='';
@@ -1899,7 +1904,7 @@ function pltViz(c){var a=[];Object.keys(c.p).map(Number).sort(function(x,y){retu
  if(L.length>M)o+='<text x="12" y="'+(cy+44)+'" font-size="11" fill="#9a9aa2">+'+(L.length-M)+'</text>';
  if(R.length>M)o+='<text x="'+(W-12)+'" y="'+(cy+44)+'" font-size="11" fill="#9a9aa2" text-anchor="end">+'+(R.length-M)+'</text>';
  return '<div class="pviz">'+(a.length?'':'<span class="pempty mu">Ajoute des disques avec +</span>')+'<svg viewBox="0 0 '+W+' 116" role="img" aria-label="Barre chargée">'+o+'</svg></div>'}
-function pltUpd(){var c=plt.c,t=pltTot(c),dp=0;Object.keys(c.p).forEach(function(w){dp+=num(w)*c.p[w]});if(c.two)dp*=2;var bb=num(c.b)||0;$('#pltdet').textContent=bb?fq(dp)+' kg de disques + '+fq(bb)+' kg '+({olympique:'de barre olympique',femme:'de barre femme',ez:'de barre EZ'}[c.bar]||'de machine à vide'):'';$('#pltv').innerHTML=pltViz(c);$('#pltsum').textContent=fq(t)+' kg';$('#pltok').textContent='Valider '+fq(t)+' kg'}
+function pltUpd(){var c=plt.c,t=pltTot(c),dp=0;Object.keys(c.p).forEach(function(w){dp+=num(w)*c.p[w]});if(c.two)dp*=2;var bb=num(c.b)||0;var nt='';if(plt.auto&&plt.tg&&Math.abs(t-plt.tg)>.001)nt=plt.tg<bb?'La barre seule pèse déjà '+fq(bb)+' kg':'Pas possible pile '+fq(plt.tg)+' kg avec ces disques : '+fq(t)+' kg au plus près';$('#pltdet').textContent=(bb?fq(dp)+' kg de disques + '+fq(bb)+' kg '+({olympique:'de barre olympique',femme:'de barre femme',ez:'de barre EZ'}[c.bar]||'de machine à vide'):'')+(nt?(bb?' — ':'')+nt:'');$('#pltv').innerHTML=pltViz(c);$('#pltsum').textContent=fq(t)+' kg';$('#pltok').textContent='Valider '+fq(t)+' kg'}
 function renderPlt(){var c=plt.c,ws=PLD.slice().filter(function(w,i,a){return w>0&&a.indexOf(w)===i}).sort(function(x,y){return y-x});
  $('#pltb2').innerHTML='<div id="pltv"></div>'
   +'<div class="ptot"><span>Total</span><b id="pltsum"></b></div><p class="mu pdet" id="pltdet"></p>'
@@ -1910,13 +1915,13 @@ function renderPlt(){var c=plt.c,ws=PLD.slice().filter(function(w,i,a){return w>
   +'<button class="add" type="button" id="pltok"></button><button class="add gh2" type="button" id="pltr">Remettre à zéro</button>';
  pltUpd()}
 $('#plt').onclick=function(e){if(e.target===this){this.classList.add('hide');return}if(!plt)return;var c=plt.c,b=e.target.closest('[data-pm],[data-pp]');
- if(b){var w=b.getAttribute('data-pm')||b.getAttribute('data-pp'),d=b.getAttribute('data-pp')!==null?1:-1;c.p[w]=Math.max(0,(c.p[w]||0)+d);if(!c.p[w])delete c.p[w];var row=b.closest('.prow');row.querySelector('b').textContent=c.p[w]||0;row.classList.toggle('on',!!c.p[w]);pltUpd();return}
+ if(b){plt.auto=false;var w=b.getAttribute('data-pm')||b.getAttribute('data-pp'),d=b.getAttribute('data-pp')!==null?1:-1;c.p[w]=Math.max(0,(c.p[w]||0)+d);if(!c.p[w])delete c.p[w];var row=b.closest('.prow');row.querySelector('b').textContent=c.p[w]||0;row.classList.toggle('on',!!c.p[w]);pltUpd();return}
 
- if(e.target.closest('#pltr')){c.p={};renderPlt();return}
+ if(e.target.closest('#pltr')){c.p={};plt.auto=false;renderPlt();return}
  if(e.target.closest('#pltok')){var t=pltTot(c),o=cur&&cur.ex[plt.i];if(!o||!o.sets[plt.j]){this.classList.add('hide');return}o.sets[plt.j].w=fq(t);data.plates=data.plates||{};data.plates[plt.x.toLowerCase()]=c;save();saveCur();renderLive();this.classList.add('hide');toast(fq(t)+' kg')}};
 var PBW={olympique:20,femme:15,ez:10};
-$('#plt').addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(!b||!plt)return;var k=b.getAttribute('data-bar'),c=plt.c;if((c.bar||'machine')==='machine'&&k!=='machine')c.mb=num(c.b)||0;c.bar=k;c.b=k==='machine'?(c.mb||0):PBW[k];renderPlt()});
-$('#plt').addEventListener('input',function(e){if(!plt)return;if(e.target.id==='pltb'){plt.c.b=num(e.target.value)||0;pltUpd()}});
+$('#plt').addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(!b||!plt)return;var k=b.getAttribute('data-bar'),c=plt.c;if((c.bar||'machine')==='machine'&&k!=='machine')c.mb=num(c.b)||0;c.bar=k;c.b=k==='machine'?(c.mb||0):PBW[k];if(plt.tg){pltFill(c,plt.tg);plt.auto=true}renderPlt()});
+$('#plt').addEventListener('input',function(e){if(!plt)return;if(e.target.id==='pltb'){plt.c.b=num(e.target.value)||0;if(plt.tg&&plt.auto){pltFill(plt.c,plt.tg);pltRows()}pltUpd()}});
 $('#plt').addEventListener('change',function(e){if(plt&&e.target.id==='pltd'){plt.c.two=e.target.checked;pltUpd()}});
 $('#pltc').onclick=function(){$('#plt').classList.add('hide')};
 // bouton « Disques » : posé sur la colonne « Précédent » de la série en cours de saisie.
