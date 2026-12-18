@@ -1405,7 +1405,7 @@ main{padding-left:8px;padding-right:8px}
   <label class="cfl">Séance suggérée<select id="cfgSug"><option value="old">Celle pas faite depuis le plus longtemps</option><option value="seq">La suivante dans l’ordre de mes séances</option></select></label>
   <div id="cfgOrd" class="hide"><p class="mu" style="font-size:13px;margin:8px 0 4px">Ordre des séances (après la dernière faite, la suivante est proposée)</p><div id="cfgOrdL"></div></div>
   <label class="cfl">Durée estimée des séances<select id="cfgDur"><option value="reel">D’après mes séances réelles</option><option value="calc">Calculée (séries × repos)</option></select></label><label class="cfl">Affichage de « Ma semaine »<select id="cfgPv"><option value="h">Horizontal (7 colonnes)</option><option value="v">En liste</option></select></label><label class="cfl">Quand un exercice est terminé<select id="cfgAuto"><option value="on">Passer automatiquement au suivant</option><option value="off">Rester dessus (bouton « Exercice suivant »)</option></select></label><label class="cfl">Objectif suggéré pendant la séance<select id="cfgObj"><option value="2.5">+2,5 kg si toutes les reps sont tenues</option><option value="1">+1 kg si toutes les reps sont tenues</option><option value="5">+5 kg si toutes les reps sont tenues</option><option value="r1">+1 répétition</option><option value="off">Pas d’objectif</option></select></label><p class="mu" style="font-size:12px;margin:6px 0 0">Si tes reps ont baissé sur une série la dernière fois, l’objectif reste la même charge jusqu’à les tenir partout.</p></div>
-  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 206</p>
+  <p class="mu" style="font-size:12px;text-align:center;margin:16px 0 0;opacity:.7">Version 207</p>
  </div></div>
 </main>
 <script>
@@ -1640,7 +1640,8 @@ function pk2(x){return 'k'+x.toLowerCase().split('').map(function(c){return c.ch
 function thumb(x,g){return ph[pk2(x)]?'<img src="'+ph[pk2(x)]+'" alt="">':zi(zone(g)).replace('width:16px;height:22px;max-width:16px','width:26px;height:36px;max-width:26px').replace('vertical-align:-5px','vertical-align:0')}
 function saveCur(){try{if(cur)localStorage.setItem('muscu_cur',JSON.stringify(cur));else localStorage.removeItem('muscu_cur')}catch(e){}}
 async function savePh(){try{localStorage.setItem('muscu_ph',JSON.stringify(ph))}catch(e){try{toast('Mémoire pleine : la photo n’a pas pu être enregistrée')}catch(x){}}if(refP){try{await refP.set(ph)}catch(e){}}}
-function prev(x){var lx=String(x).toLowerCase(),es=data.entries.filter(function(e){return String(e.x).toLowerCase()===lx}),l='',o=[];es.forEach(function(e){if(e.d>l)l=e.d});es.filter(function(e){return e.d===l}).forEach(function(e){for(var i=0;i<e.s;i++)o.push({w:e.w,r:e.r,t:e.t||''})});return o}
+// « Précédent » : la dernière séance où l'exercice a au moins une vraie série (les séances avec seulement l'échauffement validé sont ignorées)
+function prev(x){var lx=String(x).toLowerCase(),es=data.entries.filter(function(e){return String(e.x).toLowerCase()===lx}),l='',lw='',o=[];es.forEach(function(e){if(e.d>l)l=e.d;if(e.t!=='w'&&e.d>lw)lw=e.d});if(lw)l=lw;es.filter(function(e){return e.d===l}).forEach(function(e){for(var i=0;i<e.s;i++)o.push({w:e.w,r:e.r,t:e.t||''})});return o}
 function mkSets(x,n,w){var p=prev(x),a=[];
  if(w!=null){var pw=p.filter(function(s){return s.t==='w'}),pn=p.filter(function(s){return s.t!=='w'}),i;
   for(i=0;i<w;i++)a.push({w:pw[i]?pw[i].w:'',r:pw[i]?pw[i].r:'',t:'w',ok:false});
